@@ -1645,6 +1645,46 @@ def faq_segmento_jsonld(faqs):
     }
 
 
+def resumo_segmento_html(resumo):
+    """Paragrafo-resumo logo abaixo do H1 do segmento (Acao 2, 25/11/2026).
+
+    Opcional: `summary` no JSON do segmento. E a resposta direta a "o que a WM faz
+    neste segmento" — o trecho que buscadores e IAs citam. Regra de conteudo igual
+    a do FAQ: so frases ja publicadas no site/blog (fonte registrada na proposta).
+    Sem o campo, devolve "" e o hero sai byte a byte igual.
+    """
+    if not resumo:
+        return ""
+    return ('\n            <p class="dynamic-hero__subtitle" style="margin-bottom:0;">'
+            f'{escape(resumo)}</p>')
+
+
+def segmentos_relacionados_html(slugs):
+    """Bloco "Segmentos relacionados", antes do formulario (Acao 2, 25/11/2026).
+
+    Opcional: `relatedSegments` no JSON, lista de slugs de content/segments/.
+    Nome e URL saem do proprio JSON do segmento e do SEGMENT_URL_OVERRIDES, para
+    nao duplicar dado. Slug inexistente derruba o build (erro visivel, nao link quebrado).
+    """
+    if not slugs:
+        return ""
+    links = []
+    for slug in slugs:
+        with open(os.path.join(CONTENT_DIR, "segments", f"{slug}.json"), encoding="utf-8") as f:
+            nome = json.load(f)["name"]
+        url = SEGMENT_URL_OVERRIDES.get(slug, f"/segmentos/{slug}/")
+        links.append(f'<li><a href="{escape(url)}" style="color:var(--color-primary); font-weight:var(--fw-semibold);">'
+                     f'Importação de {escape(nome)} <span aria-hidden="true">→</span></a></li>')
+    return f"""
+            <section class="page-section" aria-labelledby="segmentos-relacionados-titulo">
+              <div class="container" style="max-width:900px;">
+                <h2 id="segmentos-relacionados-titulo" class="section-title-left" style="font-weight:var(--fw-semibold); margin-bottom:14px;">Segmentos relacionados</h2>
+                <ul style="list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:12px 32px;">{"".join(links)}</ul>
+              </div>
+            </section>
+            """
+
+
 def faq_segmento_html(faqs, nome_segmento):
     """Bloco "Perguntas frequentes" da pagina de segmento (09/11/2026).
 
@@ -2396,7 +2436,7 @@ def main():
           {hero_bg_img}
           <div class="container dynamic-hero__container">
             <p class="dynamic-hero__eyebrow">Segmento</p>
-            <h1 class="dynamic-hero__title" style="font-weight: var(--fw-light);">IMPORTAÇÃO DE<br><b><span class="text-primary" style="font-weight: var(--fw-extrabold);">{s["name"].upper()}</span></b></h1>
+            <h1 class="dynamic-hero__title" style="font-weight: var(--fw-light);">IMPORTAÇÃO DE<br><b><span class="text-primary" style="font-weight: var(--fw-extrabold);">{s["name"].upper()}</span></b></h1>{resumo_segmento_html(s.get("summary"))}
             <a href="#contato-form" class="btn btn-lg" style="margin-top: 24px;">Falar com um especialista</a>
           </div>
         </section>
@@ -2582,7 +2622,8 @@ def main():
         related_html = renderizar_conteudos_aprofundar(s.get("relatedPosts", []), s.get("relatedTitle", f"a importação de {s['name'].lower()}"), s.get("relatedDescription", "Selecione um conteúdo para aprofundar o planejamento da sua operação."), s.get("relatedEyebrow", "CONTEÚDO WM"))
         faqs = s.get("faqs") or []
         faq_html = faq_segmento_html(faqs, s["name"])
-        body_content = hero_html + intro_html + sections_html + benefits_html + related_html + faq_html + contact_section_html
+        relacionados_html = segmentos_relacionados_html(s.get("relatedSegments") or [])
+        body_content = hero_html + intro_html + sections_html + benefits_html + related_html + faq_html + relacionados_html + contact_section_html
         output_path = os.path.join(SEGMENTS_OUT_DIR, f"{slug}.html")
         # `cardDesc` e a unica frase do JSON que descreve a operacao ("Através da
         # certificação MAPA, cuidamos da importação de vinhos de ponta a ponta").
@@ -2593,7 +2634,11 @@ def main():
             s.get("cardDesc") or s.get("heroSub") or f"Importação de {s['name']}",
             s["name"],
         )
-        render_html_page(output_path, f"Importação de {s['name']}", s.get("heroQuestion", s["name"]), body_content, head_tpl, header_tpl, footer_tpl,
+        # `seoTitle` / `metaDescription` (Acao 2, 25/11/2026): opcionais. Sem eles,
+        # a pagina sai como antes — titulo "Importação de X" e a pergunta do hero.
+        # O render_html_page ja acrescenta " | WM Trading" ao titulo.
+        render_html_page(output_path, s.get("seoTitle") or f"Importação de {s['name']}",
+                         s.get("metaDescription") or s.get("heroQuestion", s["name"]), body_content, head_tpl, header_tpl, footer_tpl,
                          jsonld=[servico] + ([faq_segmento_jsonld(faqs)] if faqs else []))
 
     if paginas_selecionadas:

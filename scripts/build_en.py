@@ -1067,14 +1067,16 @@ SEGMENTOS_COM_DESENHO_PROPRIO = {
         "segmento": "Máquinas e Equipamentos",
         "textos": TEXTOS_MAQUINAS_EN,
         # "faq" (09/11/2026): as perguntas frequentes so existem em portugues.
-        "remover_secoes": ("blog", "faq"),
+        # "relacionados" (25/11/2026): o bloco "Segmentos relacionados" da Acao 2
+        # so tem texto em portugues; o /en/ nao recebe os campos da Acao 2.
+        "remover_secoes": ("blog", "faq", "relacionados"),
     },
     "/en/segments/steel": {
         "origem": "segmentos/aco.html",
         "prefixo": "aco-",
         "segmento": "Metais & Derivados",
         "textos": TEXTOS_ACO_EN,
-        "remover_secoes": ("blog",),
+        "remover_secoes": ("blog", "relacionados"),
     },
     "/en/segments/photovoltaic-equipment": {
         "origem": "segmentos/equipamentos-fotovoltaicos.html",

@@ -8,6 +8,47 @@
   "heroQuestion": "Quer importar produtos químicos com agilidade e segurança?",
   "heroSub": "Entre em contato conosco e conheça os benefícios que oferecemos para nacionalizar a sua carga!",
   "cardDesc": "Possuímos certificações e registros para os diversos produtos químicos, além de grande conhecimento para embarcar os itens de acordo com cada uma das suas particularidades",
+  "seoTitle": "Importação de Produtos Químicos e Perigosos",
+  "metaDescription": "Importação de produtos químicos e cargas perigosas com certificação IBAMA, análise da MSDS antes do embarque e nacionalização de ponta a ponta.",
+  "summary": "A WM Trading é certificada pelo IBAMA (Autorização Ambiental para Transporte de Produtos Perigosos) e atua na importação em larga escala de produtos químicos. Avaliamos a documentação, os requisitos aplicáveis e a logística antes da compra e do embarque, para conduzir a importação com previsibilidade.",
+  "relatedSegments": [
+    "cosmeticos",
+    "derivados-petroleo"
+  ],
+  "faqs": [
+    {
+      "question": "A WM Trading pode importar produtos químicos perigosos?",
+      "answer": "Sim. A WM é certificada pelo IBAMA (Autorização Ambiental para Transporte de Produtos Perigosos) e atua na importação em larga escala de produtos químicos, cumprindo as exigências técnicas de condicionamento, embalagem e nacionalização."
+    },
+    {
+      "question": "O que é MSDS e para que ela serve na importação?",
+      "answer": "MSDS (Material Safety Data Sheet) é a ficha de dados de segurança de um produto químico. No Brasil, também aparece como FDS ou FISPQ. Ela reúne dados de composição, perigos, armazenamento, transporte e descarte, e orienta como a carga deve ser identificada, embalada e movimentada.",
+      "link": {
+        "url": "/blog/msds-importacao-cargas-perigosas/",
+        "label": "Saiba mais sobre a MSDS na importação"
+      }
+    },
+    {
+      "question": "Quando a ficha de segurança deve ser analisada?",
+      "answer": "Antes de fechar a compra e de contratar o transporte internacional. Assim é possível verificar com antecedência os requisitos de embalagem, classificação, documentação e viabilidade logística."
+    },
+    {
+      "question": "Como as cargas perigosas são classificadas?",
+      "answer": "Em nove classes: explosivos; gases; líquidos inflamáveis; sólidos inflamáveis; oxidantes e peróxidos orgânicos; tóxicas e infectantes; radioativos; corrosivas; e substâncias perigosas diversas. A classe define documentação, sinalização, embalagem e modal de transporte."
+    },
+    {
+      "question": "O que muda com a Resolução Gecex 963/2026 para químicos e polímeros?",
+      "answer": "A resolução mantém 24 códigos NCM de químicos e polímeros com Imposto de Importação entre 9% e 20%, de 17 de outubro de 2026 a 16 de outubro de 2027. Com o custo tarifário definido até 2027, a indústria pode incorporá-lo ao planejamento de compras externas.",
+      "link": {
+        "url": "/blog/resolucao-gecex-963-2026-quimicos-polimeros/",
+        "label": "Leia a análise da Resolução Gecex 963/2026"
+      }
+    },
+    {
+      "question": "A MSDS substitui outros documentos da importação?",
+      "answer": "Não. Ela complementa a documentação comercial, logística, regulatória e aduaneira. Cada operação pode exigir documentos adicionais conforme o produto, o modal e os órgãos anuentes envolvidos."
+    }
+  ],
   "benefits": [
     {
       "title": "Segurança",

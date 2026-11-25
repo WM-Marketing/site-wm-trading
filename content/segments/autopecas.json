@@ -8,6 +8,43 @@
   "heroQuestion": "Quer importar autopeças com agilidade e segurança?",
   "heroSub": "Entre em contato com a trading mais completa do Brasil para otimizar essa operação para sua empresa!",
   "cardDesc": "Importação de autopeças agregando segurança e agilidade no processo, mapeando benefícios como PIS e COFINS monofásicos na operação por Encomenda",
+  "seoTitle": "Importação de Autopeças: NCM e PIS/Cofins",
+  "metaDescription": "Importação de autopeças com análise de classificação fiscal, PIS e Cofins monofásico (Lei 10.485/02), documentação e logística, de ponta a ponta.",
+  "summary": "A WM Trading estrutura operações de importação de autopeças considerando classificação fiscal, tributação, requisitos documentais, logística e nacionalização. Analisamos o estado onde o cliente está localizado para alcançar as melhores oportunidades tributárias e logísticas, com processos certificados pela ISO 9001.",
+  "relatedSegments": [
+    "maquinas",
+    "aco"
+  ],
+  "faqs": [
+    {
+      "question": "Quais autopeças podem ser importadas?",
+      "answer": "Todas as peças dos veículos automotivos podem ser importadas para o Brasil. Entre os itens importados por montadoras, distribuidoras e outras empresas brasileiras estão motores de veículos elétricos, pneus, amortecedores, vidros, eixos, módulos, faróis, lanternas e rodas.",
+      "link": {
+        "url": "/blog/importacao-de-autopecas/",
+        "label": "Saiba mais sobre a importação de autopeças"
+      }
+    },
+    {
+      "question": "Toda autopeça importada está no regime monofásico de PIS e Cofins?",
+      "answer": "Não. A aplicação depende da classificação fiscal e da hipótese legal prevista para o produto. A análise deve considerar a NCM, a descrição técnica e o contexto da operação.",
+      "link": {
+        "url": "/blog/pis-cofins-autopecas/",
+        "label": "Entenda o regime monofásico de autopeças"
+      }
+    },
+    {
+      "question": "A Lei 10.485/02 se aplica automaticamente quando a NCM está nos anexos?",
+      "answer": "Não. Os Anexos I e II são uma referência essencial, mas a NCM não deve ser analisada isoladamente. A descrição técnica, a finalidade da mercadoria e a estrutura da operação também precisam ser avaliadas."
+    },
+    {
+      "question": "Por que a importação de autopeças exige cuidado documental extra?",
+      "answer": "Ela costuma envolver um grande volume de itens numa única Declaração de Importação. Qualquer falha documental aumenta a chance de canal vermelho, atrasa a nacionalização e gera custos com armazenagem, multas ou retrabalho."
+    },
+    {
+      "question": "Quando a classificação fiscal da autopeça deve ser confirmada?",
+      "answer": "Antes da compra e do embarque. Essa definição orienta a estimativa de tributos, a documentação e eventuais exigências aplicáveis à mercadoria."
+    }
+  ],
   "benefits": [
     {
       "title": "Acompanhamento em tempo real",

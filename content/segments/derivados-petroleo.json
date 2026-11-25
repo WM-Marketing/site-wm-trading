@@ -4,6 +4,9 @@
   "heroQuestion": "Sua empresa precisa importar combustíveis e derivados de petróleo?",
   "heroSub": "Conte com a WM — somos a sua escolha certa para superar esse desafio com agilidade e segurança.",
   "cardDesc": "Importamos combustíveis e derivados de petróleo com certificação ANP, agilidade e segurança em toda a operação",
+  "relatedSegments": [
+    "produtos-quimicos"
+  ],
   "benefits": [
     {
       "title": "Experiência no mercado",

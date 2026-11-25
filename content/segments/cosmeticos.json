@@ -4,6 +4,9 @@
   "heroQuestion": "Sua empresa deseja importar cosméticos para revenda?",
   "heroSub": "De acordo com a definição da ANVISA, a classe de cosméticos abrange diversos produtos — de perfumes e itens de higiene pessoal a qualquer outro que traga embelezamento sem efeitos terapêuticos, como maquiagens, ácido hialurônico ou produtos de skin care.",
   "cardDesc": "Facilitamos a importação de cosméticos com redução de custos e planejamento logístico e tributário",
+  "relatedSegments": [
+    "produtos-quimicos"
+  ],
   "faqs": [
     {
       "question": "O que é necessário para importar cosméticos?",
