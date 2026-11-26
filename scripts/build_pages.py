@@ -1645,6 +1645,17 @@ def faq_segmento_jsonld(faqs):
     }
 
 
+def destacar_links_texto(texto):
+    """Links escritos a mao no texto das secoes de segmento herdam a cor do
+    paragrafo e ficam iguais ao texto. Pinta de laranja os que nao trazem
+    class/style proprios (o link-discreto da lista de precos fica como esta)."""
+    def pintar(m):
+        tag = m.group(0)
+        if re.search(r'\s(class|style)=', tag):
+            return tag
+        return tag[:-1] + ' style="color:var(--color-primary); font-weight:var(--fw-semibold); text-decoration:underline;">'
+    return re.sub(r'<a\s[^>]*>', pintar, texto)
+
 def resumo_segmento_html(resumo):
     """Paragrafo-resumo logo abaixo do H1 do segmento (Acao 2, 25/11/2026).
 
@@ -2503,7 +2514,7 @@ def main():
                     text_block = f"""
                     <div class="split-section__text">
                       <h2 class="card-title" style="font-size: var(--fs-lg); font-weight: var(--fw-semibold); color: var(--color-primary); margin-bottom: 18px;">{sec["heading"]}</h2>
-                      <p class="card-desc" style="font-size: var(--fs-base); line-height: 1.7; white-space: pre-line; color: var(--color-text-dark);">{sec["text"]}</p>
+                      <p class="card-desc" style="font-size: var(--fs-base); line-height: 1.7; white-space: pre-line; color: var(--color-text-dark);">{destacar_links_texto(sec["text"])}</p>
                     </div>
                     """
                     img_block = f"""
@@ -2530,7 +2541,7 @@ def main():
                     <section class="page-section {bg_class}">
                       <div class="container intro-container">
                         <h2 class="card-title" style="font-size: var(--fs-lg); font-weight: var(--fw-semibold); color: var(--color-primary); margin-bottom: 18px;">{sec["heading"]}</h2>
-                        <p class="card-desc" style="font-size: var(--fs-base); line-height: 1.7; white-space: pre-line; color: var(--color-text-dark);">{sec["text"]}</p>
+                        <p class="card-desc" style="font-size: var(--fs-base); line-height: 1.7; white-space: pre-line; color: var(--color-text-dark);">{destacar_links_texto(sec["text"])}</p>
                       </div>
                     </section>
                     """
