@@ -166,7 +166,32 @@
 
   var WA_ICON = '<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.04 3C9.02 3 3.32 8.7 3.32 15.72c0 2.24.59 4.43 1.7 6.36L3.2 29l7.09-1.86a12.66 12.66 0 0 0 5.75 1.39h.01c7.01 0 12.72-5.7 12.72-12.72 0-3.4-1.32-6.6-3.72-9A12.65 12.65 0 0 0 16.04 3zm0 23.38h-.01c-1.9 0-3.76-.51-5.38-1.47l-.39-.23-4.2 1.1 1.12-4.1-.25-.42a10.55 10.55 0 0 1-1.62-5.63c0-5.83 4.75-10.57 10.58-10.57 2.83 0 5.48 1.1 7.48 3.1a10.5 10.5 0 0 1 3.1 7.48c0 5.83-4.75 10.57-10.58 10.57zm5.8-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.72.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58-.95-.84-1.58-1.88-1.77-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.72-.98-2.36-.26-.62-.52-.53-.72-.54l-.61-.01c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.25 3.44 5.45 4.82.76.33 1.36.53 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>';
 
-  var state = { targetUrl: DEFAULT_WA_URL, lastFocused: null };
+  /* ── MEDICAO DO FUNIL (30/11/2026) ──
+     Ate aqui o dataLayer so recebia evento DEPOIS do envio dar certo, entao
+     dava para contar quem concluiu e nao quem comecou — a taxa de desistencia
+     nao tinha numerador. Os eventos abaixo fecham o funil:
+
+       wm_wa_abertura   popup aberto (wa_origem: botao_flutuante | link)
+       wm_wa_invalido   submit barrado pela validacao (wa_campo: 1o campo invalido)
+       wm_wa_erro       envio recusado pelo /api/contato/ ou rede
+       wm_wa_abandono   popup fechado sem conversa (wa_etapa, wa_segundos, wa_campos)
+       wm_wa_sucesso    conversa aberta — ETAPA de funil, NAO e conversao
+
+     A conversao continua sendo so o wm_form_submit / whatsapp_click, que ja
+     existiam: nao marcar wm_wa_sucesso como conversao no GA4, ou o mesmo lead
+     passa a ser contado duas vezes.
+
+     Nenhum destes eventos carrega dado pessoal — so contagem, nome de campo e
+     tempo. */
+  var state = {
+    targetUrl: DEFAULT_WA_URL,
+    lastFocused: null,
+    abertaEm: 0,
+    origemAbertura: '',
+    tentativas: 0,
+    erros: 0,
+    sucesso: false
+  };
   var overlay = null;
   var form = null;
 
@@ -185,7 +210,7 @@
     fab.className = 'wm-wa-fab';
     fab.setAttribute('aria-label', T.fab);
     fab.innerHTML = WA_ICON;
-    fab.addEventListener('click', function () { openPopup(DEFAULT_WA_URL); });
+    fab.addEventListener('click', function () { openPopup(DEFAULT_WA_URL, 'botao_flutuante'); });
     document.body.appendChild(fab);
   }
 
@@ -317,17 +342,59 @@
     outro.setCustomValidity(outro.disabled || outro.value.trim() ? '' : v.origem_declarada_outro);
   }
 
-  function openPopup(targetUrl) {
+  /* Quantos dos campos obrigatorios ja tinham algo quando a pessoa saiu.
+     Serve para separar "nem olhou" de "preencheu quase tudo e travou". */
+  function camposPreenchidos() {
+    if (!form) return 0;
+    /* Lista em string, nao em array literal: o scripts/verificar.py le os
+       codigos de origem declarada deste arquivo procurando pelo molde de uma
+       linha da lista ORIGENS, e um array de nomes de campo cai no mesmo molde
+       — a checagem reprovaria o build achando que inventamos uma origem. */
+    var nomes = 'nome email telefone origem_declarada'.split(' ');
+    var n = 0;
+    nomes.forEach(function (campo) {
+      var el = form.querySelector('[name="' + campo + '"]');
+      if (el && String(el.value || '').trim()) n++;
+    });
+    if (form.querySelector('[name="aceite_privacidade"]:checked')) n++;
+    return n;
+  }
+
+  function openPopup(targetUrl, origem) {
     state.targetUrl = targetUrl || DEFAULT_WA_URL;
     state.lastFocused = document.activeElement;
+    state.abertaEm = Date.now();
+    state.origemAbertura = origem || 'link';
+    state.tentativas = 0;
+    state.erros = 0;
+    state.sucesso = false;
+    state.abandonoRegistrado = false;
+    pushDataLayer('wm_wa_abertura', { wa_origem: state.origemAbertura });
     overlay.classList.add('is-open');
     document.body.style.overflow = 'hidden';
     var first = form && form.querySelector('[name="nome"]');
     if (first) first.focus();
   }
 
+  /* Fechou sem conversa. Chamado tanto pelo X/Esc/clique fora quanto pelo
+     pagehide — a maioria nao fecha o modal, fecha a aba. O registrado evita
+     contar a mesma saida duas vezes. */
+  function registraAbandono(motivo) {
+    if (state.sucesso || state.abandonoRegistrado) return;
+    state.abandonoRegistrado = true;
+    pushDataLayer('wm_wa_abandono', {
+      wa_origem: state.origemAbertura,
+      wa_etapa: state.erros ? 'apos_erro' : (state.tentativas ? 'apos_invalido' : 'sem_tentativa'),
+      wa_saida: motivo,
+      wa_campos: camposPreenchidos(),
+      wa_tentativas: state.tentativas,
+      wa_segundos: state.abertaEm ? Math.round((Date.now() - state.abertaEm) / 1000) : 0
+    });
+  }
+
   function closePopup() {
     var wasSuccess = !overlay.querySelector('.wm-wa-form');
+    registraAbandono('fechou');
     overlay.classList.remove('is-open');
     document.body.style.overflow = '';
     if (state.lastFocused && state.lastFocused.focus) state.lastFocused.focus();
@@ -357,7 +424,15 @@
   function onSubmit(e) {
     e.preventDefault();
     if (T.validacao) applyValidationMessages();
-    if (!form.reportValidity()) return;
+    state.tentativas++;
+    if (!form.reportValidity()) {
+      var invalido = form.querySelector(':invalid');
+      pushDataLayer('wm_wa_invalido', {
+        wa_campo: invalido ? (invalido.name || invalido.type || 'desconhecido') : 'desconhecido',
+        wa_tentativa: state.tentativas
+      });
+      return;
+    }
 
     var gotcha = form.querySelector('[name="_gotcha"]');
     var nome = form.querySelector('[name="nome"]').value.trim();
@@ -420,14 +495,25 @@
       .then(function (res) { return res.json().then(function (j) { return { ok: res.ok && j.ok }; }); })
       .then(function (r) {
         if (!r.ok) throw new Error('fail');
+        state.sucesso = true;
         pushDataLayer('wm_form_submit', { form_type: 'whatsapp' });
         pushDataLayer('whatsapp_click', {});
+        pushDataLayer('wm_wa_sucesso', {
+          wa_origem: state.origemAbertura,
+          wa_tentativas: state.tentativas,
+          wa_segundos: state.abertaEm ? Math.round((Date.now() - state.abertaEm) / 1000) : 0
+        });
         window.open(waUrl, '_blank', 'noopener');
         // Mantém o modal com um botão-âncora: se o navegador bloquear o
         // window.open pós-fetch, o clique manual sempre funciona.
         showSuccess(waUrl);
       })
       .catch(function () {
+        state.erros++;
+        pushDataLayer('wm_wa_erro', {
+          wa_origem: state.origemAbertura,
+          wa_tentativa: state.tentativas
+        });
         btn.disabled = false;
         btn.innerHTML = WA_ICON + T.tentarDeNovo;
         errorEl.innerHTML = T.erro.replace('{url}', waUrl);
@@ -436,6 +522,7 @@
   }
 
   function showSuccess(waUrl) {
+    state.sucesso = true;
     var modal = overlay.querySelector('.wm-wa-modal');
     modal.innerHTML =
       '<button type="button" class="wm-wa-close" aria-label="' + T.fechar + '">&times;</button>' +
@@ -454,7 +541,7 @@
       if (!link) return;
       if (overlay && overlay.contains(link)) return; // links do próprio popup passam direto
       e.preventDefault();
-      openPopup(link.href);
+      openPopup(link.href, 'link');
     });
   }
 
@@ -465,6 +552,12 @@
     interceptWaLinks();
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && overlay && overlay.classList.contains('is-open')) closePopup();
+    });
+    /* Quem sai da pagina com o popup aberto. O pagehide e o unico que o Safari
+       do iOS dispara de forma confiavel; o envio e best-effort, como todo
+       evento de saida. */
+    window.addEventListener('pagehide', function () {
+      if (overlay && overlay.classList.contains('is-open')) registraAbandono('saiu_da_pagina');
     });
   }
 
