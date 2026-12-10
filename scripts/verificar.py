@@ -1352,6 +1352,49 @@ def _posts_e_idiomas():
     return saida
 
 
+def checar_video_jsonld(rel):
+    """VideoObject so vale com uploadDate e thumbnailUrl — as duas obrigatorias.
+
+    Por que esta checagem existe: ate 10/12/2026, 35 das 37 paginas com video
+    mandavam ao Google um VideoObject sem data, porque a lista
+    VIDEO_UPLOAD_DATES do build_pages.py tinha dois videos e o site tinha 42.
+    Ninguem percebeu por meses — o build nao reclamava e a pagina ficava
+    perfeita aos olhos de quem a abria. So apareceu no Search Console, como
+    erro de resultado de video. Agora reprova aqui, antes de subir.
+    """
+    titulo("M. VideoObject — data de envio e miniatura")
+    bloco_video = re.compile(r'\{[^{}]*"@type"\s*:\s*"VideoObject".*?\}', re.S)
+    campo_embed = re.compile(r'"embedUrl"\s*:\s*"([^"]+)"')
+    paginas = 0
+    blocos = 0
+    problemas = []
+    for caminho in paginas_html():
+        achou_na_pagina = False
+        for bloco in bloco_video.findall(ler(caminho)):
+            blocos += 1
+            achou_na_pagina = True
+            m = campo_embed.search(bloco)
+            embed = m.group(1) if m else "(sem embedUrl)"
+            faltam = [c for c in ("uploadDate", 'thumbnailUrl') if '"%s"' % c not in bloco]
+            if faltam:
+                problemas.append((caminho, embed, faltam))
+        if achou_na_pagina:
+            paginas += 1
+
+    if problemas:
+        for caminho, embed, faltam in problemas[:12]:
+            rel.erro("%s: VideoObject sem %s — %s"
+                     % (caminho, " e sem ".join(faltam), embed))
+        if len(problemas) > 12:
+            rel.erro("... e mais %d bloco(s) no mesmo estado" % (len(problemas) - 12))
+        rel.erro("Video do YouTube: rode 'python3 scripts/datas_videos.py' e cole a "
+                 "data no VIDEO_UPLOAD_DATES. Outras plataformas: so declare o video "
+                 "com data e miniatura em maos — sem elas, nao emita o bloco.")
+        return
+    rel.ok("%d VideoObject em %d pagina(s), todos com data de envio e miniatura"
+           % (blocos, paginas))
+
+
 def checar_relacoes_blog(rel):
     """Valida a fonte editorial e o HTML dos blocos de relacionados."""
     titulo("L. Relações editoriais entre posts")
@@ -1778,6 +1821,7 @@ def main():
     checar_origem_declarada(rel)
     checar_idioma(rel)
     checar_relacoes_blog(rel)
+    checar_video_jsonld(rel)
     if args.producao:
         checar_producao(rel, args.url.rstrip("/"))
 

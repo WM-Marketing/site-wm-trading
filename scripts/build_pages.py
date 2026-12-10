@@ -737,9 +737,55 @@ def renderizar_fachada_youtube(embed_url, titulo):
 
 
 VIDEO_UPLOAD_DATES = {
-    # Datas confirmadas nas páginas públicas do YouTube em 06/10/2026.
+    # Lidas da pagina publica de cada video no YouTube (campo uploadDate do
+    # microformato) em 10/12/2026. Nenhuma data e deduzida: video sem fonte
+    # verificavel fica de fora, e o scripts/verificar.py reprova a publicacao
+    # se algum VideoObject sair sem uploadDate.
+    #
+    # Video novo: rode "python3 scripts/datas_videos.py" depois do build —
+    # ele busca a data que falta e devolve a linha pronta para colar aqui.
+    "0mxcAobJOtg": "2023-07-06T11:37:41-07:00",
+    "34I0medw478": "2022-07-25T11:39:54-07:00",
+    "3WTkcgiZ46o": "2024-06-28T12:38:51-07:00",
+    "3loP6iueLd4": "2023-05-23T07:51:19-07:00",
+    "3pc0RgyNdas": "2022-08-25T08:45:29-07:00",
+    "63fNvImGCAU": "2022-11-17T11:11:04-08:00",
+    "8FsdgiyEp24": "2024-02-16T11:16:36-08:00",
+    "9fWPrHv7zNE": "2023-12-13T06:09:22-08:00",
+    "9jyMo-25fQ0": "2021-05-10T06:50:57-07:00",
+    "9wt3YYmW_nc": "2019-09-20T13:43:55-07:00",
+    "B3MPBirJHIU": "2022-10-03T06:33:27-07:00",
+    "FBPY3TaoV4w": "2025-06-06T14:30:06-07:00",
+    "FJzmQj4KWEQ": "2024-09-20T12:16:35-07:00",
+    "RTGZirDu90A": "2020-10-27T21:01:57-07:00",
+    "RgAH5xi2hM8": "2025-02-13T05:49:01-08:00",
+    "STC64DpwKpE": "2023-12-27T10:30:11-08:00",
+    "ScUDf0wR3DE": "2023-11-28T06:11:49-08:00",
+    "T-drV5vtSBM": "2022-05-10T07:22:50-07:00",
+    "Tp6RgSWexfw": "2021-07-06T14:45:08-07:00",
+    "WG_iAqwYmZE": "2024-01-09T07:00:07-08:00",
+    "XH2V4iJtuog": "2024-01-25T07:00:08-08:00",
+    "YuvA2k7u-7c": "2024-10-04T13:13:49-07:00",
+    "Zr9tBaRd_-8": "2026-09-16T07:04:08-07:00",
+    "biBegpybxz8": "2026-07-12T08:01:58-07:00",
+    "btMlj_uTaJ4": "2026-08-17T08:01:43-07:00",
+    "dOePFTYlLmo": "2025-04-29T09:32:23-07:00",
+    "eN3fJ0vbRf4": "2026-11-12T14:01:20-08:00",
+    "fqlU1J1zc0w": "2023-12-20T12:30:07-08:00",
+    "gSJ8D8JGL9c": "2023-12-05T10:58:27-08:00",
+    "iXADrl5FTuk": "2024-02-16T11:09:47-08:00",
     "jEbtD4CrppQ": "2023-10-11T09:20:40-07:00",
+    "k4sD7UZdXSE": "2022-06-13T12:02:16-07:00",
+    "lrplyexgD7A": "2024-03-28T12:53:03-07:00",
     "mBtUzu7iLjI": "2026-10-05T06:20:40-07:00",
+    "nOZQtUS7sgA": "2018-12-11T11:25:23-08:00",
+    "pawSuK9d_dE": "2025-07-11T06:23:45-07:00",
+    "shyKF2xAZlk": "2020-12-08T15:07:47-08:00",
+    "wYsWzKSjFWg": "2023-08-24T09:11:39-07:00",
+    "xPY4YVff_fg": "2023-07-24T11:53:11-07:00",
+    "yutUI3a5GsA": "2024-01-16T13:00:11-08:00",
+    "ywiLnao-RnY": "2022-04-28T18:26:08-07:00",
+    "zQo3RgMhGo0": "2024-07-09T10:36:43-07:00",
 }
 
 # Metadados confirmados dos vídeos TikTok inseridos nos artigos. A miniatura
@@ -804,17 +850,15 @@ def video_jsonld_from_html(content_html, page_title, page_description):
             VIDEO_UPLOAD_DATES.get(video_id),
         )
 
-    # Iframes do Facebook usam a URL watch codificada no parametro href.
-    for video_id in re.findall(
-        r'(?:facebook\.com/watch/\?v=|facebook\.com%2Fwatch%2F%3Fv%3D)(\d+)',
-        html_body,
-        flags=re.I,
-    ):
-        adicionar(
-            f"facebook:{video_id}",
-            f"https://www.facebook.com/plugins/video.php?href="
-            + urllib.parse.quote(f"https://www.facebook.com/watch/?v={video_id}", safe=""),
-        )
+    # Facebook e Instagram NAO entram (10/12/2026). O Google exige uploadDate e
+    # thumbnailUrl num VideoObject, e nenhuma das duas e legivel publicamente
+    # nessas plataformas: a pagina do post so as entrega a quem esta logado.
+    # Emitidos assim, os blocos iam ao ar sempre incompletos — foi o que o
+    # Search Console reprovou nas inspecoes de dezembro. Melhor nao declarar o
+    # video do que declara-lo invalido; o iframe continua na pagina, so nao vira
+    # dado estruturado. Para voltar a emiti-los e preciso ter as duas coisas:
+    # a data do post (ela aparece no Meta Business Suite) e uma miniatura
+    # hospedada no proprio site, como ja e feito com o TikTok logo abaixo.
 
     # Vídeos do TikTok incorporados pelo componente wm-tiktok-video.
     for video_id in re.findall(r'tiktok\.com/(?:embed/v2|player/v1)/(\d+)', html_body, flags=re.I):
@@ -826,10 +870,6 @@ def video_jsonld_from_html(content_html, page_title, page_description):
             f"{SITE_URL}{thumbnail}" if thumbnail else None,
             metadata.get("upload_date"),
         )
-
-    # Reels sao videos por definicao; posts /p/ nao entram por poderem ser fotos.
-    for reel_id in re.findall(r'instagram\.com/reel/([A-Za-z0-9_-]+)', html_body, flags=re.I):
-        adicionar(f"instagram:{reel_id}", f"https://www.instagram.com/reel/{reel_id}/embed/")
 
     return videos
 
