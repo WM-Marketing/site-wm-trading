@@ -864,6 +864,41 @@
       "permanent": true
     },
     {
+      "source": "/importacao-por-encomenda-ou-conta-ordem/",
+      "destination": "/guias/importacao-conta-e-ordem-e-encomenda/",
+      "permanent": true
+    },
+    {
+      "source": "/infografico-lei-14300-2022/",
+      "destination": "/infograficos/lei-14-300-2022/",
+      "permanent": true
+    },
+    {
+      "source": "/radar-siscomex-habilitacao-tipos-e-limites-para-importar/",
+      "destination": "/guias/radar-siscomex/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pis-cofins-monofasicos-para-cosmeticos/",
+      "destination": "/blog/pis-cofins-monofasico-cosmeticos/",
+      "permanent": true
+    },
+    {
+      "source": "/wm-trading-catarina-aviation-show/",
+      "destination": "/blog/wm-trading-catarina-aviation-show/",
+      "permanent": true
+    },
+    {
+      "source": "/jobs/",
+      "destination": "/carreiras/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bola-de-cristal-da-macroeconomia-em-2015/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
       "source": "/noticia/:path(.*)",
       "destination": "/blog/",
       "permanent": true
