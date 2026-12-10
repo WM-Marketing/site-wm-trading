@@ -844,6 +844,41 @@
       "permanent": true
     },
     {
+      "source": "/importando-energia-renovavel/",
+      "destination": "/guias/energia-solar-fotovoltaica/",
+      "permanent": true
+    },
+    {
+      "source": "/reduzindo-carga-tributaria-importacoes/",
+      "destination": "/guias/tributos-beneficios-fiscais/",
+      "permanent": true
+    },
+    {
+      "source": "/7-motivos-importar-brasil/",
+      "destination": "/blog/7-motivos-importar-no-brasil/",
+      "permanent": true
+    },
+    {
+      "source": "/wm-cast-2-0/",
+      "destination": "/podcast/",
+      "permanent": true
+    },
+    {
+      "source": "/noticia/:path(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/en-US/:path(.*)",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en-us/:path(.*)",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
       "source": "/pt-BR/:path(.*)",
       "destination": "/",
       "permanent": true
