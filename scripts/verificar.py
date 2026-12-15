@@ -356,8 +356,10 @@ def paginas_html():
     for pasta, subpastas, arquivos in os.walk(ROOT_DIR):
         subpastas[:] = [s for s in subpastas if s not in (".git", "node_modules", "__pycache__")]
         relativo = os.path.relpath(pasta, ROOT_DIR).replace(os.sep, "/")
+        # content/componentes (15/12/2026): trechos de HTML colados nos posts pelo
+        # gerador ({{wm-componente:nome}}); nao sao paginas e nao vao a Vercel.
         if relativo == "content":
-            subpastas[:] = [s for s in subpastas if s != "drafts"]
+            subpastas[:] = [s for s in subpastas if s not in ("drafts", "componentes")]
         if relativo == "content/drafts" or relativo.startswith("content/drafts/"):
             continue
         for a in arquivos:
