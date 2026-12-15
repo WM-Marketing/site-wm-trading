@@ -1124,6 +1124,9 @@ def _markdown_table_to_html(table_lines):
     )
 
 
+COMPONENTES_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'content', 'componentes')
+
+
 def markdown_to_html(text):
     """A clean, lightweight, dependency-free Markdown to HTML parser in Python. Prevents infinite loops."""
     text = text.replace('\r\n', '\n')
@@ -1235,6 +1238,17 @@ def markdown_to_html(text):
 </div>
 <p class="tax-rate-cards__caption">* In eligible transactions</p>
 </div>''')
+            i += 1
+
+        # Componentes HTML prontos (content/componentes/<nome>.html), com CSS e
+        # JS proprios. Entram como marcador e so sao colados no fim desta funcao,
+        # depois das trocas de negrito/link/italico, para o conversor simples nao
+        # mexer no CSS nem no JS (15/12/2026, radar da CBS no post da MP 1.399).
+        elif re.match(r'^\{\{wm-componente:[a-z0-9-]+\}\}$', line.strip()):
+            nome = re.search(r'wm-componente:([a-z0-9-]+)', line.strip()).group(1)
+            if not os.path.exists(os.path.join(COMPONENTES_DIR, nome + '.html')):
+                raise SystemExit(f'Componente desconhecido {nome!r}: crie content/componentes/{nome}.html')
+            new_lines.append(f'<!--wm-componente:{nome}-->')
             i += 1
 
         # Gráficos editoriais: SVG escrito aqui no build, com os meses e os
@@ -1410,6 +1424,11 @@ def markdown_to_html(text):
             return m.group(0)
         return '\n<div class="post-gallery">\n' + '\n'.join(imgs) + '\n</div>\n'
     html = re.sub(r'(?:<img [^>]*/>\s*){2,}', _gallery_repl, html)
+
+    def _componente_repl(m):
+        with open(os.path.join(COMPONENTES_DIR, m.group(1) + '.html'), encoding='utf-8') as f:
+            return f.read().strip()
+    html = re.sub(r'<!--wm-componente:([a-z0-9-]+)-->', _componente_repl, html)
 
     return html
 

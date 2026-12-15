@@ -33,3 +33,7 @@ dev-server.py
 # Documentacao interna (29/09/2026): versionada no git para a equipe, mas NAO vai
 # para o site. Ate aqui, /docs/*.md respondia 200 em wmtrading.com.br.
 docs/
+
+# Componentes HTML dos posts (15/12/2026): o gerador cola o conteudo no post;
+# o arquivo solto nao e pagina e nao deve responder no site.
+content/componentes/

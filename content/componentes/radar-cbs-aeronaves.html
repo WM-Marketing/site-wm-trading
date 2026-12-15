@@ -1,0 +1,205 @@
+<section class="wmr" aria-labelledby="wmr-title">
+<style>
+  .wmr {
+    /* Cores do blog (css/variables.css e tabelas de dynamic-pages.css) */
+    --wmr-orange: var(--color-primary, #FC5000);
+    --wmr-orange-soft: var(--color-primary-light, #FFEBE0);
+    --wmr-orange-mid: #FDA77F;
+    --wmr-navy: var(--color-bg-dark, #1A1A1A);
+    --wmr-slate: #5E5E5E;
+    --wmr-slate-dark: var(--color-text-dark, #3A3A3A);
+    --wmr-gray: var(--color-text-muted, #888888);
+    --wmr-text: var(--color-bg-dark, #1A1A1A);
+    --wmr-muted: #5E5E5E;
+    --wmr-line: #E7E7E7;
+    --wmr-card: var(--color-bg-white, #FFFFFF);
+    --wmr-bg: var(--color-bg-light, #F5F5F5);
+    --wmr-radius: 14px;
+    font-family: inherit; color: var(--wmr-text); background: var(--wmr-bg);
+    border-radius: var(--wmr-radius); padding: clamp(20px, 4vw, 36px);
+    margin: 32px 0; line-height: 1.5; box-sizing: border-box;
+  }
+  .wmr *, .wmr *::before, .wmr *::after { box-sizing: border-box; }
+  .wmr .wmr-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 14px; }
+  .wmr .wmr-eyebrow { margin: 0; color: var(--wmr-orange); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .wmr .wmr-badge { display: inline-flex; gap: 6px; align-items: center; background: var(--wmr-orange); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+  .wmr .wmr-title { margin: 0 0 10px; font-size: clamp(24px, 4.2vw, 36px); line-height: 1.15; font-weight: 800; color: var(--wmr-text); }
+  .wmr .wmr-lead { margin: 0 0 24px; color: var(--wmr-muted); font-size: clamp(15px, 2vw, 17px); }
+  .wmr .wmr-lead strong { color: var(--wmr-text); }
+
+  .wmr .wmr-panel { background: var(--wmr-card); border: 1px solid var(--wmr-line); border-radius: var(--wmr-radius); padding: clamp(18px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: end; }
+
+  /* Gráfico */
+  .wmr .wmr-chart { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 4vw, 36px); align-items: end; height: 340px; }
+  .wmr .wmr-col { display: flex; flex-direction: column; align-items: stretch; height: 100%; justify-content: flex-end; }
+  .wmr .wmr-total { position: absolute; left: 0; right: 0; bottom: calc(var(--h) + 8px); text-align: center; }
+  .wmr .wmr-area { flex: 1 1 auto; position: relative; }
+  .wmr .wmr-total b { display: block; font-size: clamp(24px, 3.6vw, 32px); font-weight: 800; line-height: 1.1; }
+  .wmr .wmr-col--now .wmr-total b { color: var(--wmr-slate-dark); }
+  .wmr .wmr-col--new .wmr-total b { color: var(--wmr-orange); }
+  .wmr .wmr-before { font-size: 13px; color: var(--wmr-muted); }
+  .wmr .wmr-before s { color: var(--wmr-gray); }
+  .wmr .wmr-stack { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column-reverse; height: var(--h); }
+  .wmr .wmr-seg { flex: 0 0 auto; height: var(--s); display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font-size: 13px; font-weight: 700; line-height: 1.2; border-top: 2px solid var(--wmr-card); overflow: hidden; transform-origin: bottom; }
+  .wmr .wmr-seg--icms { background: var(--wmr-gray); }
+  .wmr .wmr-seg--ipi { background: var(--wmr-slate); }
+  .wmr .wmr-seg--pis { background: var(--wmr-slate-dark); font-size: 12px; }
+  .wmr .wmr-seg--sel { background: var(--wmr-navy); }
+  .wmr .wmr-seg--cbs { background: var(--wmr-orange); }
+  .wmr .wmr-seg--ibs { background: var(--wmr-orange-mid); min-height: 5px; border-top-width: 1px; }
+  .wmr .wmr-seg--ghost { background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(252,80,0,.25) 4px 7px); border: 1.5px dashed var(--wmr-orange); color: var(--wmr-orange); }
+  .wmr .wmr-col-label { min-height: 44px; margin-top: 12px; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--wmr-muted); }
+  .wmr .wmr-col-label small { display: block; font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 12px; }
+
+  /* Lateral */
+  .wmr .wmr-side { display: flex; flex-direction: column; gap: 14px; }
+  .wmr .wmr-callout { border: 2px solid var(--wmr-orange); background: var(--wmr-orange-soft); border-radius: 12px; padding: 14px 16px; }
+  .wmr .wmr-callout h3 { margin: 0 0 6px; color: var(--wmr-orange); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .wmr .wmr-callout .wmr-swap { margin: 0 0 8px; font-size: 22px; font-weight: 800; color: var(--wmr-text); }
+  .wmr .wmr-swap s { color: var(--wmr-gray); font-weight: 700; }
+  .wmr .wmr-swap span { color: var(--wmr-orange); padding: 0 4px; }
+  .wmr .wmr-callout p, .wmr .wmr-note { margin: 0; font-size: 14px; color: var(--wmr-muted); }
+  .wmr .wmr-callout strong, .wmr .wmr-note strong { color: var(--wmr-text); }
+  .wmr .wmr-note { border-left: 3px solid var(--wmr-line); padding-left: 12px; }
+
+  /* Cards */
+  .wmr .wmr-sub { margin: 28px 0 12px; font-size: clamp(17px, 2.4vw, 20px); font-weight: 700; }
+  .wmr .wmr-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .wmr .wmr-card { background: var(--wmr-card); border: 1px solid var(--wmr-line); border-radius: 12px; padding: 14px 16px; }
+  .wmr .wmr-card h4 { margin: 0 0 4px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--wmr-muted); }
+  .wmr .wmr-card .wmr-old { margin: 0; font-size: 13px; color: var(--wmr-gray); }
+  .wmr .wmr-card .wmr-val { margin: 2px 0; font-size: clamp(22px, 3vw, 28px); font-weight: 800; color: var(--wmr-orange); line-height: 1.15; }
+  .wmr .wmr-card .wmr-diff { margin: 0; font-size: 13px; color: var(--wmr-muted); }
+  .wmr .wmr-card .wmr-diff strong { color: var(--wmr-text); }
+
+  .wmr .wmr-foot { margin: 16px 0 20px; font-size: 12px; color: var(--wmr-muted); }
+  .wmr .wmr-cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; background: var(--wmr-navy); color: #fff; border-radius: 12px; padding: 14px 18px; text-decoration: none; font-weight: 700; }
+  .wmr .wmr-cta span:last-child { color: var(--wmr-orange); }
+  .wmr .wmr-cta:hover, .wmr .wmr-cta:focus-visible { filter: brightness(1.15); }
+  .wmr .wmr-cta:focus-visible { outline: 3px solid var(--wmr-orange); outline-offset: 3px; }
+
+  .wmr .wmr-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* Animação: blocos sobem um a um quando o gráfico aparece na tela */
+  .wmr.wmr-js .wmr-seg { transform: scaleY(0); opacity: 0; transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .3s; transition-delay: calc(var(--i) * 160ms); }
+  .wmr.wmr-js .wmr-total, .wmr.wmr-js .wmr-side { opacity: 0; transition: opacity .5s; }
+  .wmr.wmr-js .wmr-col--new .wmr-total { transition-delay: 1.2s; }
+  .wmr.wmr-js .wmr-side { transition-delay: 1.4s; }
+  .wmr.wmr-js.wmr-on .wmr-seg { transform: scaleY(1); opacity: 1; }
+  .wmr.wmr-js.wmr-on .wmr-total, .wmr.wmr-js.wmr-on .wmr-side { opacity: 1; }
+ @media (prefers-reduced-motion: reduce) {
+    .wmr.wmr-js .wmr-seg, .wmr.wmr-js .wmr-total, .wmr.wmr-js .wmr-side { transition: none; }
+  }
+
+  /* Celular */
+ @media (max-width: 680px) {
+    .wmr .wmr-panel { grid-template-columns: 1fr; }
+    .wmr .wmr-chart { height: 300px; }
+    .wmr .wmr-cards { grid-template-columns: 1fr; }
+    .wmr .wmr-seg { font-size: 12px; }
+    .wmr .wmr-badge { font-size: 11px; letter-spacing: .04em; }
+  }
+
+  /* Blindagem contra o CSS de texto do blog (.prose-wm): lista sem marcador e
+     sem recuo, itens sem margem extra. O resto ja vence pelo prefixo .wmr. */
+  .wmr .wmr-cards { list-style: none !important; }
+  .wmr .wmr-card { margin: 0; }
+  /* A tabela oculta (.wmr-sr) cresce alem de 1px (tabela nao encolhe abaixo do
+     conteudo) e alargava a pagina no celular: o componente contem o proprio
+     transbordo. Ela continua lida por leitores de tela. */
+  .wmr { position: relative; overflow: hidden; overflow: clip; }
+</style>
+
+  <div class="wmr-top">
+    <p class="wmr-eyebrow">Importação de aeronaves · 2027</p>
+    <span class="wmr-badge">Radar tributário · Atualização 14/12/2026</span>
+  </div>
+
+  <h2 class="wmr-title" id="wmr-title">A CBS foi definida. Veja onde a conta mudou.</h2>
+  <p class="wmr-lead">O Senado fixou a CBS de 2027 (Resolução SF nº 61/2026). Na nossa simulação, só o <strong>bloco da CBS</strong> muda: a carga estimada cai de <strong>23,26%</strong> para <strong>22,46%</strong>.</p>
+
+  <div class="wmr-panel">
+    <figure class="wmr-chart" style="margin:0" aria-hidden="true">
+      <div class="wmr-col wmr-col--now">
+        <div class="wmr-area" style="--h:42.25%"><div class="wmr-total"><b>12,6%</b></div><div class="wmr-stack">
+          <div class="wmr-seg wmr-seg--icms" style="--s:31.75%;--i:0">ICMS 4%</div>
+          <div class="wmr-seg wmr-seg--ipi" style="--s:51.59%;--i:1">IPI 6,5%</div>
+          <div class="wmr-seg wmr-seg--pis" style="--s:16.66%;--i:2">PIS/Cofins 2,1%</div>
+        </div></div>
+        <div class="wmr-col-label">Hoje</div>
+      </div>
+      <div class="wmr-col wmr-col--new">
+        <div class="wmr-area" style="--h:78%"><div class="wmr-total"><span class="wmr-before">antes: <s>23,26%</s></span><b>22,46%</b></div><div class="wmr-stack">
+          <div class="wmr-seg wmr-seg--icms" style="--s:17.2%;--i:3">ICMS 4%</div>
+          <div class="wmr-seg wmr-seg--sel" style="--s:34.22%;--i:4">Seletivo 7,96%</div>
+          <div class="wmr-seg wmr-seg--cbs" style="--s:44.71%;--i:5">CBS 10,4%</div>
+          <div class="wmr-seg wmr-seg--ibs" style="--s:0.43%;--i:6"></div>
+          <div class="wmr-seg wmr-seg--ghost" style="--s:3.44%;--i:7"></div>
+        </div></div>
+        <div class="wmr-col-label">2027 · atualizado<small>IBS 0,1% no topo · tracejado: era 11,3%</small></div>
+      </div>
+    </figure>
+
+    <div class="wmr-side">
+      <div class="wmr-callout">
+        <h3>O que mudou</h3>
+        <p class="wmr-swap"><s>CBS 11,3%</s><span aria-hidden="true">→</span><b style="white-space:nowrap">10,4% + 0,1%</b></p>
+        <p>Antes usávamos os <strong>11,3% calculados pelo TCU</strong>. O Senado fixou a referência em 10,5%: em 2027 são <strong>CBS 10,4% + IBS de teste 0,1%</strong>.</p>
+      </div>
+      <p class="wmr-note"><strong>Não mudou:</strong> Imposto Seletivo de 7,96% (6,8% × 1,17, MP 1.399/2026) e ICMS de 4%.</p>
+      <p class="wmr-note"><strong>Resultado:</strong> 0,8 ponto a menos que o estimado no post, mas a carga ainda sobe <strong>+9,86 pontos</strong> em relação a hoje.</p>
+    </div>
+  </div>
+
+  <table class="wmr-sr">
+    <caption>Carga tributária estimada na importação de aeronaves via trading</caption>
+    <thead><tr><th scope="col">Tributo</th><th scope="col">Hoje</th><th scope="col">2027 (atualizado)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">PIS/Cofins</th><td>2,1%</td><td>—</td></tr>
+      <tr><th scope="row">IPI</th><td>6,5%</td><td>—</td></tr>
+      <tr><th scope="row">CBS</th><td>—</td><td>10,4% (antes estimada em 11,3%)</td></tr>
+      <tr><th scope="row">IBS (teste)</th><td>—</td><td>0,1%</td></tr>
+      <tr><th scope="row">Imposto Seletivo</th><td>—</td><td>7,96%</td></tr>
+      <tr><th scope="row">ICMS</th><td>4%</td><td>4%</td></tr>
+      <tr><th scope="row">Total</th><td>12,6%</td><td>22,46% (antes estimado em 23,26%)</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="wmr-sub">Como fica o valor final em tributos (simulação, em US$)</h3>
+  <ul class="wmr-cards">
+    <li class="wmr-card">
+      <h4>Aeronave de US$ 1 mi</h4>
+      <p class="wmr-old">Antes: <s>US$ 232,6 mil</s></p>
+      <p class="wmr-val">US$ 224,6 mil</p>
+      <p class="wmr-diff">Hoje: US$ 126 mil · <strong>+US$ 98,6 mil</strong></p>
+    </li>
+    <li class="wmr-card">
+      <h4>Aeronave de US$ 5 mi</h4>
+      <p class="wmr-old">Antes: <s>US$ 1,163 mi</s></p>
+      <p class="wmr-val">US$ 1,123 mi</p>
+      <p class="wmr-diff">Hoje: US$ 630 mil · <strong>+US$ 493 mil</strong></p>
+    </li>
+    <li class="wmr-card">
+      <h4>Aeronave de US$ 10 mi</h4>
+      <p class="wmr-old">Antes: <s>US$ 2,326 mi</s></p>
+      <p class="wmr-val">US$ 2,246 mi</p>
+      <p class="wmr-diff">Hoje: US$ 1,26 mi · <strong>+US$ 986 mil</strong></p>
+    </li>
+  </ul>
+
+  <p class="wmr-foot">Estimativa ilustrativa para importação via trading, com a mesma metodologia do post (soma das alíquotas sobre o valor da aeronave). Fontes: Resolução SF nº 61/2026, LC nº 214/2025 e MP nº 1.399/2026 (sujeita à aprovação do Congresso). A carga efetiva de cada operação depende da base de cálculo, do enquadramento e de eventuais benefícios.</p>
+
+  <a class="wmr-cta" href="/segmentos/importacao-aeronaves/#contato"><span>Quer simular os tributos da sua aeronave?</span><span>Fale com a WM →</span></a>
+
+<script>
+  (function () {
+    var root = document.currentScript.closest('.wmr');
+    if (!root || !('IntersectionObserver' in window)) return;
+    root.classList.add('wmr-js');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { root.classList.add('wmr-on'); io.disconnect(); } });
+    }, { threshold: 0.3 });
+    io.observe(root.querySelector('.wmr-chart'));
+  })();
+</script>
+</section>
