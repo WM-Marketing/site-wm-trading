@@ -1,0 +1,119 @@
+/* =====================================================================
+   Página 4 · Processos
+   Medidas do print (856 × 1534 → largura 1080, escala 1,2617), alinhado pelo topo.
+   O print usa Catesque Regular; aqui tudo em Blauer Nue Regular com a mesma altura
+   de maiúscula (corpo × 684/700), o espaçamento do print (−3% textos, −4% números)
+   e a tinta da 1ª letra no mesmo x. Linhas de base pelo data-base (no js).
+   Textos: top = base − (altura da linha / 2) − 0,34 × tamanho.
+   Sequência (s): fundo 0 · cartões .1/.45/.8 (assentam ~1.2/1.55/1.9) ·
+   contagens 0.65/1.05/1.45
+   ===================================================================== */
+.s-processos { background: #1d1d1d; }
+.s-processos .palco { --largura: 1080; }
+
+/* fundo: degradê linear medido no print (erro médio 0,35 nível):
+   cinza = 50,98 − 0,0101·x − 0,0180·y. A caixa vai 30% além do palco; o ângulo
+   não muda porque a proporção é a mesma, e as paradas foram recalculadas. */
+.pro-fundo {
+  position: absolute; inset: -30%;
+  background: linear-gradient(150.63deg, rgb(64.64, 64.64, 64.64) 0%, #000 88.75%);
+}
+
+/* ---------- profundidade ao arrastar: o cartão da frente anda mais ---------- */
+.s-processos .par {
+  position: absolute; inset: 0;
+  transform: translateX(calc(var(--arraste) * var(--k, 0) * 1080 * var(--px))) rotate(calc(var(--arraste) * var(--giro, 0deg)));
+}
+.par-c1 { --k: -.05; --giro: -1.5deg; transform-origin: calc(654.4 * var(--px)) calc(209 * var(--px)); }
+.par-c2 { --k: .05;  --giro: 2deg;    transform-origin: calc(369.8 * var(--px)) calc(811 * var(--px)); }
+.par-c3 { --k: .13;  --giro: 3deg;    transform-origin: calc(697 * var(--px)) calc(1194 * var(--px)); }
+
+/* ---------- cartões: cantos de cima com raio 80; embaixo saem da tela ---------- */
+.pro-cartao {
+  position: absolute; overflow: hidden;
+  bottom: calc(-200 * var(--px) - var(--sobra-y));
+  border-radius: calc(80 * var(--px)) calc(80 * var(--px)) 0 0;
+}
+.pro-c1 { left: calc(289.9 * var(--px)); top: calc(208.96 * var(--px)); width: calc(729.1 * var(--px)); background: #FC5000; }
+.pro-c2 { left: calc(62.4 * var(--px));  top: calc(810.8 * var(--px));  width: calc(614.8 * var(--px)); background: #FF7B3E; }
+.pro-c3 { left: calc(374.9 * var(--px)); top: calc(1194 * var(--px));   width: calc(644.1 * var(--px)); background: #FAFAFA; }
+
+/* ---------- textos (posições relativas ao cartão) ---------- */
+.s-processos p { position: absolute; margin: 0; white-space: nowrap; color: #fff; }
+.s-processos .so-leitor { position: absolute; }
+.pro-c3 p { color: #3A3A3A; }
+.pro-rotulo, .pro-texto { font: 400 calc(36.54 * var(--px)) / calc(51.5 * var(--px)) var(--fonte); letter-spacing: -.03em; }
+.pro-rotulo span, .pro-texto span, .pro-num > span:first-child { display: inline-block; }
+.pro-num { font: 400 calc(177.83 * var(--px)) / 1 var(--fonte); letter-spacing: -.04em; }
+.pro-nota {
+  left: calc(73.91 * var(--px)); top: calc(500.47 * var(--px));
+  font: 400 calc(25.445 * var(--px)) / 1 var(--fonte); letter-spacing: -.03em; color: #FBB793 !important;
+}
+.pro-linha {
+  position: absolute; display: block; left: calc(74.9 * var(--px)); top: calc(462.34 * var(--px));
+  width: calc(157.7 * var(--px)); height: calc(3 * var(--px)); background: #FBB793; transform-origin: 0 50%;
+}
+.pro-c1 .pro-rotulo { left: calc(74.43 * var(--px)); top: calc(87.37 * var(--px)); }
+.pro-c1 .pro-num    { left: calc(64.92 * var(--px)); top: calc(136.86 * var(--px)); }
+.pro-c1 .pro-texto  { left: calc(74.43 * var(--px)); top: calc(322.97 * var(--px)); }
+.pro-c2 .pro-rotulo { left: calc(62.23 * var(--px)); top: calc(87.23 * var(--px)); }
+.pro-c2 .pro-num    { left: calc(58.92 * var(--px)); top: calc(132.72 * var(--px)); }
+.pro-c3 .pro-rotulo { left: calc(74.43 * var(--px)); top: calc(109.43 * var(--px)); }
+.pro-c3 .pro-num    { left: calc(65.12 * var(--px)); top: calc(166.02 * var(--px)); }
+.pro-c3 .pro-texto  { left: calc(73.4 * var(--px));  top: calc(352.23 * var(--px)); }
+
+/* "4,5 por dia": o número fantasma (invisível) fixa a largura; a contagem corre por cima.
+   "por dia" fica 20 px depois da tinta do número e 6,3 px acima da linha de base dele. */
+.pro-fixo { position: relative; display: inline-block; }
+.pro-fantasma { visibility: hidden; }
+.pro-num-2 { position: absolute; left: 0; top: 0; }
+.pro-unid {
+  display: inline-block; position: relative; top: calc(-6.3 * var(--px)); margin-left: calc(17.36 * var(--px));
+  font-size: calc(36.54 * var(--px)); letter-spacing: -.03em;
+}
+
+/* =====================================================================
+   Entrada (só quando a página está .ativo)
+   ===================================================================== */
+.s-processos.ativo .pro-fundo { animation: pro-fundo .9s ease both; }
+.s-processos.ativo .pro-c1 { animation: pro-sobe-1 1.15s cubic-bezier(.2, .8, .25, 1) .1s both; }
+.s-processos.ativo .pro-c2 { animation: pro-sobe-2 1.15s cubic-bezier(.2, .8, .25, 1) .45s both; }
+.s-processos.ativo .pro-c3 { animation: pro-sobe-3 1.15s cubic-bezier(.2, .8, .25, 1) .8s both; }
+
+.s-processos.ativo .pro-rotulo span { animation: pro-surge .8s var(--entra) both; }
+.s-processos.ativo .pro-num > span:first-child { animation: pro-foco 1s var(--entra) both; }
+.s-processos.ativo .pro-texto span { animation: pro-surge .9s var(--entra) both; }
+.s-processos.ativo .pro-unid { animation: pro-surge .8s var(--entra) both; }
+.s-processos.ativo .pro-c1 .pro-rotulo span { animation-delay: .5s; }
+.s-processos.ativo .pro-c1 .pro-num > span  { animation-delay: .6s; }
+.s-processos.ativo .pro-c1 .pro-texto span  { animation-delay: .8s; }
+.s-processos.ativo .pro-linha { animation: pro-linha .9s var(--entra) 1.05s both; }
+.s-processos.ativo .pro-nota  { animation: pro-surge .9s var(--entra) 1.2s both; }
+.s-processos.ativo .pro-c2 .pro-rotulo span { animation-delay: .85s; }
+.s-processos.ativo .pro-c2 .pro-num > span  { animation-delay: .95s; }
+.s-processos.ativo .pro-unid { animation-delay: 1.25s; }
+.s-processos.ativo .pro-c3 .pro-rotulo span { animation-delay: 1.2s; }
+.s-processos.ativo .pro-c3 .pro-num > span  { animation-delay: 1.3s; }
+.s-processos.ativo .pro-c3 .pro-texto span  { animation-delay: 1.5s; }
+
+@keyframes pro-fundo { from { opacity: 0; } to { opacity: 1; } }
+/* cartões sobem de baixo como cartas sendo postas na mesa: chegam inclinados,
+   passam um pouco do ponto e assentam */
+@keyframes pro-sobe-1 {
+  0%   { transform: translateY(calc(1500 * var(--px))) rotate(-7deg); }
+  70%  { transform: translateY(calc(-16 * var(--px))) rotate(.8deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+@keyframes pro-sobe-2 {
+  0%   { transform: translateY(calc(1200 * var(--px))) rotate(8deg); }
+  70%  { transform: translateY(calc(-14 * var(--px))) rotate(-.9deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+@keyframes pro-sobe-3 {
+  0%   { transform: translateY(calc(900 * var(--px))) rotate(-6deg); }
+  70%  { transform: translateY(calc(-12 * var(--px))) rotate(.7deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+@keyframes pro-surge { from { opacity: 0; transform: translateY(.5em); } to { opacity: 1; transform: none; } }
+@keyframes pro-foco  { from { opacity: 0; filter: blur(calc(14 * var(--px))); transform: translateY(calc(30 * var(--px))); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes pro-linha { from { transform: scaleX(0); } to { transform: none; } }

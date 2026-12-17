@@ -1,0 +1,95 @@
+/* =====================================================================
+   Página 6 · Produtos mais importados
+   O print veio em 1084 × 1922; medidas convertidas para 1080 × 1920
+   (x × 1080/1084, y × 1920/1922). Blauer Nue com kerning, espaçamento 0:
+   títulos/nomes SemiBold 40, textos Regular 30, números Regular 138.
+   Degraus em fluxo (a altura acompanha o texto), no ritmo do print:
+   nome a 76 do topo do degrau, 1ª linha do detalhe 56,1 abaixo, linhas a cada 34,
+   respiro de 47,7 embaixo. O print tinha o 4º degrau 17 px mais apertado em cima;
+   aqui todos seguem a mesma regra.
+   Sequência (s): título .15 · subtítulo .3 · degraus de baixo para cima a partir de .35
+   (um a cada .14) · rodapé 1.6
+   ===================================================================== */
+.s-produtos { background: #F1F1F1; font-kerning: normal; }
+.s-produtos .palco { --largura: 1080; }
+
+/* fundo: degradê na diagonal do quadro, 255 no canto de cima → 226,2 no de baixo
+   (erro médio 0,4 nível). Caixa 30% maior: o palco vai de 18,75% a 81,25%. */
+.prd-fundo {
+  position: absolute; inset: -30%;
+  background: linear-gradient(150.64deg, #fff 18.66%, rgb(217.5, 217.5, 217.5) 100%);
+}
+
+/* ---------- arraste ---------- */
+.s-produtos .par {
+  position: absolute; inset: 0;
+  transform: translateX(calc(var(--arraste) * var(--k, 0) * 1080 * var(--px)));
+}
+.par-topo { --k: -.03; }
+.par-rodape { --k: .14; }
+
+/* ---------- textos ---------- */
+.s-produtos p { margin: 0; white-space: nowrap; }
+.s-produtos p > span { display: inline-block; }
+.prd-titulo, .prd-sub, .prd-rodape { position: absolute; left: calc(108 * var(--px)); color: #333; }
+.prd-titulo { top: calc(208.4 * var(--px)); font: 600 calc(40 * var(--px)) / 1 var(--fonte); }
+.prd-sub    { top: calc(272.79 * var(--px)); font: 400 calc(30 * var(--px)) / 1 var(--fonte); }
+.s-produtos .prd-rodape {
+  top: calc(1722.6 * var(--px)); width: calc(740 * var(--px)); white-space: normal; color: #585858;
+  font: 400 calc(30 * var(--px)) / calc(34.83 * var(--px)) var(--fonte);
+}
+.prd-rodape b { font-weight: 600; color: #FC5000; }
+
+.prd-fixo { position: relative; display: inline-block; }
+.prd-fantasma { visibility: hidden; }
+.prd-fixo > span:last-child { position: absolute; left: 0; top: 0; }
+
+/* ---------- degraus ---------- */
+.prd-degraus { position: absolute; left: 0; right: 0; top: calc(377.11 * var(--px)); }
+.prd-degrau {
+  position: relative; box-sizing: border-box;
+  margin-left: calc(-1 * var(--sobra-x));
+  width: calc(var(--larg) * var(--px) + var(--sobra-x));
+  padding: calc(42.4 * var(--px)) 0 calc(40.9 * var(--px)) calc(226.7 * var(--px) + var(--sobra-x));
+  background: var(--cor); border-top-right-radius: calc(40.5 * var(--px));
+  /* quanto mais embaixo, mais anda no arraste */
+  translate: calc(var(--arraste) * (.02 + var(--i) * .025) * 1080 * var(--px)) 0;
+}
+/* o fundo desce um pouco por baixo do degrau seguinte (que é mais largo): sem fresta entre eles */
+.prd-segue::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: calc(6 * var(--px)); background: var(--cor);
+}
+.prd-degrau p { position: relative; top: 0; color: #fff; }
+.prd-nome { font: 600 calc(40 * var(--px)) / 1 var(--fonte); }
+.s-produtos .prd-det {
+  margin-top: calc(22.5 * var(--px)); width: calc(700 * var(--px)); white-space: normal;
+  font: 400 calc(30 * var(--px)) / calc(34 * var(--px)) var(--fonte);
+}
+.s-produtos .prd-det > span { display: inline; }
+.s-produtos .prd-num {
+  position: absolute; left: calc(108 * var(--px) + var(--sobra-x)); top: calc(63.98 * var(--px));
+  font: 400 calc(138 * var(--px)) / 1 var(--fonte);
+}
+
+/* =====================================================================
+   Entrada (só quando a página está .ativo)
+   Contagem regressiva: o 5º entra primeiro e o 1º por último.
+   ===================================================================== */
+.s-produtos.ativo .prd-titulo > span { animation: prd-sobe .8s var(--entra) .15s both; }
+.s-produtos.ativo .prd-sub > span { animation: prd-sobe .8s var(--entra) .3s both; }
+
+.s-produtos.ativo .prd-degrau { animation: prd-entra 1s cubic-bezier(.16, 1, .3, 1) calc(.35s + var(--ordem) * .14s) both; }
+.s-produtos.ativo .prd-num > span { animation: prd-num .9s cubic-bezier(.2, .8, .25, 1) calc(.6s + var(--ordem) * .14s) both; }
+.s-produtos.ativo .prd-nome > span { animation: prd-desliza .8s var(--entra) calc(.7s + var(--ordem) * .14s) both; }
+.s-produtos.ativo .prd-det { animation: prd-desliza .8s var(--entra) calc(.8s + var(--ordem) * .14s) both; }
+.s-produtos.ativo .prd-rodape { animation: prd-sobe .9s var(--entra) 1.6s both; }
+
+@keyframes prd-sobe { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
+/* o degrau vem de fora da tela pela esquerda */
+@keyframes prd-entra { from { transform: translateX(-100%); } to { transform: none; } }
+/* o número sobe de trás de uma linha (máscara na base dele) */
+@keyframes prd-num {
+  from { transform: translateY(calc(70 * var(--px))); clip-path: inset(-20% -20% 100% -20%); }
+  to   { transform: none; clip-path: inset(-20% -20% -20% -20%); }
+}
+@keyframes prd-desliza { from { opacity: 0; transform: translateX(calc(-28 * var(--px))); } to { opacity: 1; transform: none; } }

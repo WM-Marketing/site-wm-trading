@@ -70,6 +70,9 @@ SEM_TRACKING_OK = {
     os.path.join("wm-party-26", "colaboradores.html"),
     os.path.join("wm-party-26", "clientes.html"),
     os.path.join("wm-party-26", "detalhes.html"),
+    # 17/12/2026: retrospectiva dos clientes. Abre so com o codigo de cada cliente,
+    # dados cifrados, sem GTM e sem cookie; noindex no vercel.json e fora do sitemap.
+    os.path.join("retrospectiva", "index.html"),
     os.path.join("mapa-brasil", "assets", "original_visitedplaces.html"),
     os.path.join("mapa-brasil", "mapa_colombia_panama.html"),
     os.path.join("mapa-brasil", "mapa_completo.html"),

@@ -1,0 +1,107 @@
+/* =====================================================================
+   Página 12 · Para ter uma ideia…
+   Print em 988 × 1750 = quadro 1080 × 1920 em escala 0,9108, sem corte;
+   medidas convertidas para 1080 × 1920.
+   Blauer Nue com kerning, espaçamento 0: título SemiBold 40 #5E5E5E,
+   números SemiBold 100/106 #FC5000, frases Regular 30/45 #5E5E5E
+   (caixa de 620 a partir de 315,2). Riscos #D1D1D1 de 2, de 107,6 a 971,6.
+   Ritmo dos blocos (medido nos blocos 1 a 3): risco → linha de base do
+   número 143, número → frase 69, última linha da frase → risco 63,3.
+   No print o 4º bloco fugia desse ritmo (número 5 px mais alto e frase 9 px
+   mais baixa); aqui segue o mesmo dos outros.
+   Sequência (s): título .2 · cada bloco a partir de .35 + i × .26
+   (ícone, número contando, frase, risco) · ícones ganham vida a partir de 2,4
+   ===================================================================== */
+.s-comparacoes { background: #F1F1F1; font-kerning: normal; }
+.s-comparacoes .palco { --largura: 1080; }
+
+/* fundo: degradê na diagonal do quadro, 255 no canto de cima → 226 no de baixo
+   (erro médio 0,5 nível; o mesmo das páginas 8 e 11). Caixa 30% maior. */
+.cmp-fundo {
+  position: absolute; inset: -30%;
+  background: linear-gradient(150.64deg, #fff 18.95%, rgb(217.62, 217.62, 217.62) 100%);
+}
+
+/* ---------- grupo em fluxo ----------
+   Centralizado na altura: com os 4 blocos do print fica exatamente no lugar
+   (o padding de baixo acerta o meio); com menos blocos ou textos mais longos
+   continua no meio da tela. */
+.cmp-grupo {
+  position: absolute; left: 0; top: 0; width: calc(1080 * var(--px)); height: calc(1920 * var(--px));
+  box-sizing: border-box; padding-bottom: calc(5.07 * var(--px));
+  display: flex; flex-direction: column; justify-content: center;
+}
+.s-comparacoes p { margin: 0; white-space: nowrap; color: #5E5E5E; }
+.s-comparacoes p > span { display: inline-block; }
+
+.s-comparacoes .cmp-titulo {
+  position: relative; top: 0; margin-left: calc(107.02 * var(--px));
+  font: 600 calc(40 * var(--px)) / calc(40 * var(--px)) var(--fonte);
+  translate: calc(var(--arraste) * -.02 * 1080 * var(--px)) 0;
+}
+
+.cmp-bloco {
+  position: relative; flex: none;
+  margin: calc(55 * var(--px)) 0 0 calc(315.2 * var(--px)); width: calc(620 * var(--px));
+}
+.cmp-titulo + .cmp-bloco { margin-top: calc(74.41 * var(--px)); }
+.s-comparacoes .cmp-num {
+  position: relative; top: 0; white-space: normal; color: #FC5000;
+  font: 600 calc(100 * var(--px)) / calc(106 * var(--px)) var(--fonte);
+}
+.s-comparacoes .cmp-num > span, .s-comparacoes .cmp-texto > span { display: inline; }
+.cmp-junto { white-space: nowrap; }
+.s-comparacoes .cmp-texto {
+  position: relative; top: 0; margin-top: calc(17.25 * var(--px)); white-space: normal;
+  font: 400 calc(30 * var(--px)) / calc(45 * var(--px)) var(--fonte);
+}
+/* número contando: a largura final fica reservada e os algarismos encostam à direita */
+.cmp-fixo { position: relative; display: inline-block; }
+.cmp-fantasma { visibility: hidden; }
+.cmp-n { position: absolute; right: 0; top: 0; }
+
+/* risco entre blocos: 2 de altura, 50 abaixo da frase */
+.cmp-risco {
+  display: block; flex: none; height: calc(2 * var(--px)); width: calc(864 * var(--px));
+  margin: calc(50 * var(--px)) 0 0 calc(107.6 * var(--px));
+  background: #D1D1D1; transform-origin: 0 50%;
+}
+
+/* ícone: à esquerda do texto, centrado na altura do bloco (com o desvio medido no print) */
+.cmp-icone {
+  position: absolute; left: calc((var(--x) - 315.2) * var(--px)); top: 50%;
+  width: calc(var(--w) * var(--px)); height: calc(var(--h) * var(--px));
+  margin-top: calc((var(--dy) - var(--h) / 2) * var(--px));
+  translate: calc(var(--arraste) * .05 * 1080 * var(--px)) 0;
+}
+.cmp-icone-entra, .cmp-icone img { display: block; width: 100%; height: 100%; }
+.cmp-icone img { user-select: none; -webkit-user-drag: none; }
+
+/* =====================================================================
+   Entrada (só quando a página está .ativo)
+   ===================================================================== */
+.s-comparacoes.ativo .cmp-titulo { animation: cmp-sobe .9s var(--entra) .2s both; }
+.s-comparacoes.ativo .cmp-icone-entra { animation: cmp-surge .9s cubic-bezier(.3, 1.45, .5, 1) calc(.35s + var(--i) * .26s) both; }
+.s-comparacoes.ativo .cmp-num   { animation: cmp-chega .9s var(--entra) calc(.45s + var(--i) * .26s) both; }
+.s-comparacoes.ativo .cmp-texto { animation: cmp-sobe .9s var(--entra) calc(.6s + var(--i) * .26s) both; }
+.s-comparacoes.ativo .cmp-risco { animation: cmp-risca .8s cubic-bezier(.65, 0, .25, 1) calc(.3s + var(--i) * .26s) both; }
+
+/* depois de entrar, cada ícone ganha vida */
+.s-comparacoes.ativo .cmp-icone-ponte img      { animation: cmp-flutua 4.2s ease-in-out 2.4s infinite both; }
+.s-comparacoes.ativo .cmp-icone-conteiner img  { animation: cmp-balanca 3.6s ease-in-out 2.6s infinite both; transform-origin: 50% 100%; }
+.s-comparacoes.ativo .cmp-icone-nadador img    { animation: cmp-nada 3s ease-in-out 2.8s infinite both; }
+.s-comparacoes.ativo .cmp-icone-engrenagem img { animation: cmp-gira 12s linear 3s infinite both; }
+
+@keyframes cmp-sobe { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
+@keyframes cmp-chega { from { opacity: 0; transform: translateX(calc(-46 * var(--px))); } to { opacity: 1; transform: none; } }
+@keyframes cmp-surge { from { opacity: 0; transform: scale(.4) rotate(-12deg); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes cmp-risca { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes cmp-flutua { 0%, 100% { transform: none; } 50% { transform: translateY(calc(-9 * var(--px))); } }
+@keyframes cmp-balanca { 0%, 100% { transform: none; } 30% { transform: rotate(-2.5deg); } 70% { transform: rotate(2deg); } }
+@keyframes cmp-nada {
+  0%, 100% { transform: none; }
+  25% { transform: translate(calc(-7 * var(--px)), calc(3 * var(--px))) rotate(-2deg); }
+  50% { transform: translate(calc(-12 * var(--px)), 0); }
+  75% { transform: translate(calc(-5 * var(--px)), calc(-3 * var(--px))) rotate(2deg); }
+}
+@keyframes cmp-gira { from { transform: none; } to { transform: rotate(360deg); } }

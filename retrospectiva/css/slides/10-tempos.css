@@ -1,0 +1,104 @@
+/* =====================================================================
+   Página 10 · A sua carga, no ritmo da WM
+   Print em 1070 × 1904 = quadro 1080 × 1920 em escala 0,9925; medidas convertidas.
+   Blauer Nue com kerning, espaçamento 0, tudo branco: título SemiBold 40,
+   números SemiBold 100, frases Regular 30 (entrelinha 34), "dias a menos" SemiBold 30.
+   Barra branca de 13 × (do topo dos algarismos até a última linha de base).
+   Ritmo vertical (linhas de base): título → número 167,14 · número → frase 64,28 ·
+   frase → "a menos" 47,73 · última linha → próximo número 153,93.
+   Sequência (s): marcas .05 / .15 · título .2 · bloco i a partir de .45 + i × .22
+   (barra cresce, número chega e conta, frase, "a menos") · batida nas barras 2.2 + i × .12
+   ===================================================================== */
+.s-tempos { background: #FF5E12; font-kerning: normal; }
+.s-tempos .palco { --largura: 1080; }
+
+/* fundo: degradê radial em elipse 481 × 558 centrada em 542,5 / 960,7 (vermelho sempre 255).
+   Medido até 2 raios (cantos do quadro); 2,5 e 3 seguem a mesma inclinação para celulares compridos. */
+.rit-fundo {
+  position: absolute;
+  left: calc(-540 * var(--px)); top: calc(-960 * var(--px)); width: calc(2160 * var(--px)); height: calc(3840 * var(--px));
+  background: radial-gradient(ellipse calc(481 * var(--px)) calc(558 * var(--px)) at calc(1082.5 * var(--px)) calc(1920.7 * var(--px)),
+    rgb(255, 100.48, 25.51) 0%, rgb(255, 97.42, 21.28) 50%, rgb(255, 94.72, 17.29) 100%, rgb(255, 91.25, 12.85) 150%,
+    rgb(255, 87.57, 8.29) 200%, rgb(255, 83.89, 3.73) 250%, rgb(255, 80.21, 0) 300%);
+}
+
+/* "WM" cortados: o de cima preso ao canto de cima à direita, o de baixo ao canto de baixo à esquerda */
+.rit-wm {
+  position: absolute;
+  left: calc(var(--x) * var(--px) + var(--dx)); top: calc(var(--y) * var(--px) + var(--dy));
+  width: calc(var(--w) * var(--px)); height: calc(var(--h) * var(--px));
+  translate: calc(var(--arraste) * var(--k) * 1080 * var(--px)) 0;
+}
+.rit-wm-entra, .rit-wm-vai, .rit-wm svg { display: block; width: 100%; height: 100%; }
+.rit-wm svg { overflow: visible; }
+.rit-wm-topo { --dx: var(--sobra-x); --dy: calc(-1 * var(--sobra-y)); --k: -.06; }
+.rit-wm-base { --dx: calc(-1 * var(--sobra-x)); --dy: var(--sobra-y); --k: .1; }
+
+/* ---------- título + blocos, em fluxo ----------
+   Centralizado na altura do quadro: com os 4 blocos do print ocupa 417 → 1506,88
+   (o padding de 3,88 compensa o centro do print, 1,94 abaixo do meio). */
+.s-tempos p { margin: 0; white-space: nowrap; color: #fff; }
+.s-tempos p > span { display: inline-block; }
+.rit-grupo {
+  position: absolute; left: 0; top: 0; width: calc(1080 * var(--px)); height: calc(1920 * var(--px));
+  box-sizing: border-box; padding-top: calc(3.88 * var(--px));
+  display: flex; flex-direction: column; justify-content: center;
+}
+.s-tempos .rit-titulo {
+  position: relative; top: 0; margin-left: calc(172.4 * var(--px));
+  font: 600 calc(40 * var(--px)) / calc(40 * var(--px)) var(--fonte);
+}
+.rit-titulo-par { translate: calc(var(--arraste) * -.025 * 1080 * var(--px)) 0; }
+
+.rit-bloco {
+  position: relative; margin: calc(63.13 * var(--px)) 0 0 calc(257.85 * var(--px)); width: calc(714.15 * var(--px));
+  translate: calc(var(--arraste) * (.04 + var(--i) * .025) * 1080 * var(--px)) 0;
+}
+.rit-titulo-par + .rit-bloco { margin-top: calc(76.74 * var(--px)); }
+/* barra: do topo dos algarismos (base − 68,4) até 0,7 acima da última linha de base */
+.rit-barra {
+  position: absolute; left: calc(-76.48 * var(--px)); width: calc(12.97 * var(--px));
+  top: calc(15.6 * var(--px)); bottom: calc(7.5 * var(--px));
+  background: #fff; transform-origin: 50% 0;
+}
+.s-tempos .rit-num { position: relative; top: 0; font: 600 calc(100 * var(--px)) / calc(100 * var(--px)) var(--fonte); }
+.s-tempos .rit-frase {
+  position: relative; top: 0; margin-top: calc(21.08 * var(--px)); white-space: normal;
+  font: 400 calc(30 * var(--px)) / calc(34 * var(--px)) var(--fonte);
+}
+.s-tempos .rit-frase > span { display: inline; }
+.s-tempos .rit-dif {
+  position: relative; top: 0; margin-top: calc(13.73 * var(--px));
+  font: 600 calc(30 * var(--px)) / calc(34 * var(--px)) var(--fonte);
+}
+/* número contando: a largura final fica reservada e os algarismos encostam à direita (a unidade não anda) */
+.rit-fixo { position: relative; display: inline-block; }
+.rit-fantasma { visibility: hidden; }
+.rit-n { position: absolute; right: 0; top: 0; }
+
+/* =====================================================================
+   Entrada (só quando a página está .ativo)
+   ===================================================================== */
+.s-tempos.ativo .rit-wm-topo .rit-wm-entra { animation: rit-wm-desce 1.3s var(--entra) .05s both; }
+.s-tempos.ativo .rit-wm-base .rit-wm-entra { animation: rit-wm-sobe 1.3s var(--entra) .15s both; }
+/* depois de entrar, as marcas andam devagar em sentidos opostos, como uma esteira */
+.s-tempos.ativo .rit-wm-topo .rit-wm-vai { animation: rit-esteira 16s ease-in-out 1.4s infinite both; --vai: -1; }
+.s-tempos.ativo .rit-wm-base .rit-wm-vai { animation: rit-esteira 18s ease-in-out 1.5s infinite both; --vai: 1; }
+.s-tempos.ativo .rit-titulo { animation: rit-sobe .9s var(--entra) .2s both; }
+
+.s-tempos.ativo .rit-barra {
+  animation: rit-barra .75s cubic-bezier(.65, 0, .25, 1) calc(.45s + var(--i) * .22s) both,
+             rit-batida .5s cubic-bezier(.3, 0, .2, 1) calc(2.2s + var(--i) * .12s) both;
+}
+.s-tempos.ativo .rit-num   { animation: rit-chega .9s var(--entra) calc(.57s + var(--i) * .22s) both; }
+.s-tempos.ativo .rit-frase { animation: rit-sobe .9s var(--entra) calc(.75s + var(--i) * .22s) both; }
+.s-tempos.ativo .rit-dif   { animation: rit-sobe .9s var(--entra) calc(.85s + var(--i) * .22s) both; }
+
+@keyframes rit-wm-desce { from { opacity: 0; transform: translateY(calc(-200 * var(--px))); } to { opacity: 1; transform: none; } }
+@keyframes rit-wm-sobe  { from { opacity: 0; transform: translateY(calc(200 * var(--px))); } to { opacity: 1; transform: none; } }
+@keyframes rit-esteira { 0%, 100% { transform: none; } 50% { transform: translateX(calc(var(--vai) * 36 * var(--px))); } }
+@keyframes rit-sobe { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
+@keyframes rit-chega { from { opacity: 0; transform: translateX(calc(-46 * var(--px))); } to { opacity: 1; transform: none; } }
+@keyframes rit-barra { from { transform: scaleY(0); } to { transform: none; } }
+/* a batida usa a propriedade scale (soma com o transform da entrada) */
+@keyframes rit-batida { 0%, 100% { scale: 1 1; } 35% { scale: 1.75 1; } }

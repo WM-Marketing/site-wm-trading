@@ -1,0 +1,131 @@
+/* =====================================================================
+   Página 11 · Sua personalidade de importador
+   Print em 1072 × 1906 = quadro 1080 × 1920 em escala 0,9926, sem corte;
+   medidas convertidas para 1080 × 1920.
+   Blauer Nue com kerning, espaçamento 0, tudo em #5D5D5D menos o nome:
+   título SemiBold 40, nome SemiBold 100 #FC5000, texto Regular 30/45
+   (caixa 195,45 → 884,55), rótulos Regular 30 e valores SemiBold 30.
+   Barras #FF7C3F e #FC5000; linha e seta brancas de 9.
+   Sequência (s): faixas .05 / .3 / .5 · título .2 · nome .35 · texto .55 ·
+   barras .75 e .9 · valores 1,08 e 1,23 (contam a partir de 1 s) · linha 1,75 · seta 2,7
+   ===================================================================== */
+.s-personalidade { background: #F1F1F1; font-kerning: normal; }
+.s-personalidade .palco { --largura: 1080; }
+
+/* fundo: degradê na diagonal do quadro, 255 no canto de cima → 226 no de baixo
+   (erro médio 0,5 nível; quase o mesmo das páginas 6 e 8). Caixa 30% maior. */
+.per-fundo {
+  position: absolute; inset: -30%;
+  background: linear-gradient(150.64deg, #fff 18.87%, rgb(217.63, 217.63, 217.63) 100%);
+}
+
+/* ---------- faixas ----------
+   A de cima fica presa ao alto da tela e as duas de baixo ao pé (em telas mais
+   altas que 9:16 continuam cortadas pela borda, como no print). No arraste
+   andam em sentidos opostos. */
+.per-fitas {
+  position: absolute; inset: 0;
+  translate: calc(var(--arraste) * var(--kp) * 1080 * var(--px)) var(--dy);
+}
+.per-fitas-topo { --dy: calc(-1 * var(--sobra-y)); --kp: -.05; }
+.per-fitas-base { --dy: var(--sobra-y); --kp: .08; }
+.per-fitas svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.per-fita { fill: none; stroke-width: 55; stroke-dasharray: var(--total) var(--total); }
+
+/* ---------- título, nome e texto ----------
+   Bloco preso pela última linha do texto (811,3): com 4 linhas fica igual ao
+   print; texto mais curto ou mais longo move o bloco, sem encostar no gráfico. */
+.s-personalidade p { margin: 0; white-space: nowrap; color: #5D5D5D; }
+.s-personalidade p > span { display: inline-block; }
+.per-topo {
+  position: absolute; left: calc(195.45 * var(--px)); width: calc(689.1 * var(--px));
+  bottom: calc(1108.7 * var(--px));
+  translate: calc(var(--arraste) * -.025 * 1080 * var(--px)) 0;
+}
+.per-sem-grafico .per-topo { bottom: calc(761 * var(--px)); }
+.per-titulo { position: relative; top: 0; font: 600 calc(40 * var(--px)) / calc(40 * var(--px)) var(--fonte); }
+/* nome comprido diminui pela linha de base (--k vem do js) */
+.per-nome-par { margin-top: calc(30.41 * var(--px)); scale: var(--k, 1); transform-origin: 0 calc(84 * var(--px)); }
+.s-personalidade .per-nome { position: relative; top: 0; color: #FC5000; font: 600 calc(100 * var(--px)) / calc(100 * var(--px)) var(--fonte); }
+.s-personalidade .per-texto {
+  position: relative; top: 0; margin-top: calc(47.41 * var(--px)); white-space: normal;
+  font: 400 calc(30 * var(--px)) / calc(45 * var(--px)) var(--fonte);
+}
+.s-personalidade .per-texto > span { display: inline; }
+
+/* ---------- gráfico ---------- */
+.per-grafico {
+  position: absolute; inset: 0;
+  translate: calc(var(--arraste) * .03 * 1080 * var(--px)) 0;
+}
+/* a barra corta só embaixo: na subida ela passa um pouco do lugar e volta */
+.per-barra {
+  position: absolute; left: calc(var(--x) * var(--px)); width: calc(388 * var(--px));
+  top: calc((1371 - var(--h)) * var(--px)); height: calc(var(--h) * var(--px));
+  clip-path: inset(calc(-90 * var(--px)) calc(-20 * var(--px)) 0 calc(-20 * var(--px)));
+  --cor: #FC5000;
+}
+.per-grafico > .per-barra:first-child { --cor: #FF7C3F; }
+.per-barra i {
+  display: block; width: 100%; height: 100%; background: var(--cor);
+  border-radius: calc(80 * var(--px)) calc(80 * var(--px)) calc(80 * var(--px)) 0;
+}
+.per-cai .per-barra i { border-radius: calc(80 * var(--px)) calc(80 * var(--px)) 0 calc(80 * var(--px)); }
+
+.per-rotulo, .per-valor { position: absolute; left: calc(var(--x) * var(--px)); top: 0; }
+.per-rotulo { font: 400 calc(30 * var(--px)) / 1 var(--fonte); }
+.per-valor { font: 600 calc(30 * var(--px)) / 1 var(--fonte); }
+/* valor contando: a largura final fica reservada e os algarismos encostam à direita */
+.per-fixo { position: relative; display: inline-block; }
+.per-fantasma { visibility: hidden; }
+.per-n { position: absolute; right: 0; top: 0; }
+
+.per-linha { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.per-traco, .per-seta { fill: none; stroke: #fff; stroke-width: 9; stroke-linejoin: miter; stroke-linecap: butt; }
+.per-traco { stroke-dasharray: 1.01 1.01; }
+/* a seta cresce e pulsa a partir da ponta */
+.per-seta { transform-box: fill-box; transform-origin: 100% 0; }
+.per-cai .per-seta { transform-origin: 100% 100%; }
+
+/* =====================================================================
+   Entrada (só quando a página está .ativo)
+   ===================================================================== */
+.s-personalidade.ativo .per-fita-topo { animation: per-risca 1.9s .05s both; }
+.s-personalidade.ativo .per-fita-esq  { animation: per-risca 1.5s .3s both; }
+.s-personalidade.ativo .per-fita-dir  { animation: per-risca 1.1s .5s both; }
+/* depois, as faixas balançam devagar */
+.s-personalidade.ativo .per-fitas-topo svg { animation: per-onda 12s ease-in-out 2.2s infinite both; --onda: 16; }
+.s-personalidade.ativo .per-fitas-base svg { animation: per-onda 10s ease-in-out 2s infinite both; --onda: -14; }
+
+.s-personalidade.ativo .per-titulo { animation: per-sobe .9s var(--entra) .2s both; }
+.s-personalidade.ativo .per-nome   { animation: per-acelera 1.05s var(--entra) .35s both; }
+.s-personalidade.ativo .per-texto  { animation: per-sobe .9s var(--entra) .55s both; }
+
+.s-personalidade.ativo .per-barra i { animation: per-cresce 1.15s cubic-bezier(.3, 1.2, .5, 1) calc(.75s + var(--i) * .15s) both; }
+.s-personalidade.ativo .per-rotulo { animation: per-sobe .8s var(--entra) calc(1s + var(--i) * .15s) both; }
+.s-personalidade.ativo .per-valor  { animation: per-sobe .8s var(--entra) calc(1.08s + var(--i) * .15s) both; }
+
+.s-personalidade.ativo .per-traco { animation: per-traca 1.1s cubic-bezier(.55, 0, .25, 1) 1.75s both; }
+.s-personalidade.ativo .per-seta {
+  animation: per-estala .55s cubic-bezier(.3, 1.6, .5, 1) 2.72s both,
+             per-pulsa 2.8s ease-in-out 3.6s infinite both;
+}
+
+/* o traço é desenhado da borda até o fim da curva e só então completa a reta de fora */
+@keyframes per-risca {
+  0%   { stroke-dashoffset: var(--ini); animation-timing-function: cubic-bezier(.5, 0, .25, 1); }
+  92%  { stroke-dashoffset: var(--meio); animation-timing-function: linear; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes per-onda { 0%, 100% { transform: none; } 50% { transform: translateY(calc(var(--onda) * var(--px))); } }
+@keyframes per-sobe { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
+@keyframes per-acelera {
+  from { opacity: 0; transform: translateX(calc(-120 * var(--px))) skewX(-14deg); }
+  55%  { opacity: 1; }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes per-cresce { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes per-traca { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
+@keyframes per-estala { from { opacity: 0; scale: 0; } to { opacity: 1; scale: 1; } }
+/* a pulsação usa transform (soma com o scale da entrada) */
+@keyframes per-pulsa { 0%, 60%, 100% { transform: none; } 30% { transform: scale(1.18); } }

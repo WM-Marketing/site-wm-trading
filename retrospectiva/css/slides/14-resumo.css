@@ -1,0 +1,151 @@
+/* =====================================================================
+   Página 14 · Cartão-resumo
+   Print em 1084 × 1926 = quadro 1080 × 1920 em escala 1,0037 × 1,0031, sem corte;
+   medidas convertidas para 1080 × 1920.
+   Cartão 855,53 × 1306,78 em (112,55; 305,82), cantos de 40,5.
+   Blauer Nue com kerning, tudo a partir de x 191 (2ª coluna em 630,3):
+   "Meu 2026 com a" SemiBold 40 · "WM Trading" Light 87 · cliente SemiBold 48 ·
+   rótulos Regular 32 em branco a 70% · valores SemiBold 48 / 61,3 ·
+   rodapé Regular 20 em branco a 70%.
+   Linhas de base no print: 474,58 · 594,11 · 688,66 · traço 751,84 ·
+   826,2 / 893,4 / 954,7 · 1035,25 / 1102,3 · 1183,1 / 1249,86 · 1330,65 / 1397,51 ·
+   rodapé 1467,1. Rótulo → valor 67; valor → próximo rótulo 80,7.
+   Sequência (s): faixas se desenham de 0 · cartão entra de costas e vira de
+   .15 a 1,65 (passa do ponto 10° e volta) · textos de .8 · traço 1,05 · itens de
+   1,15, um a cada .11 (números contam) · rodapé no fim · reflexo passa pelo
+   cartão a cada 6 s a partir de 2,3
+   ===================================================================== */
+.s-resumo { background: #2A2A2A; font-kerning: normal; }
+.s-resumo .palco { --largura: 1080; }
+
+/* fundo: o mesmo degradê da página 13 (73,2 no canto de cima → 17,1 no de baixo) */
+.rs-fundo {
+  position: absolute; inset: -30%;
+  background: linear-gradient(150.64deg, rgb(89.99, 89.99, 89.99) 0%, rgb(.3, .3, .3) 100%);
+}
+
+/* faixas: traço de 86,28 com degradê cinza próprio, um pouco mais ao fundo no arraste */
+.rs-fitas {
+  position: absolute; left: 0; top: 0; width: calc(1080 * var(--px)); height: calc(1920 * var(--px));
+  overflow: visible;
+  translate: calc(var(--arraste) * -.05 * 1080 * var(--px)) 0;
+}
+.rs-fita { fill: none; stroke: url(#rs-grad-fita); stroke-width: 86.28; }
+
+/* ---------- cartão ---------- */
+.rs-cena {
+  position: absolute; left: calc(112.55 * var(--px)); top: calc(305.82 * var(--px));
+  width: calc(855.53 * var(--px)); height: calc(1306.78 * var(--px));
+  perspective: calc(2400 * var(--px));
+}
+/* inclina para o lado do arraste; dentro dele o giro de entrada, com frente e verso */
+.rs-inclina {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: rotateY(calc(var(--arraste) * 9deg));
+}
+.rs-entra { position: absolute; inset: 0; transform-style: preserve-3d; }
+.rs-cartao, .rs-verso {
+  position: absolute; inset: 0; overflow: hidden; border-radius: calc(40.5 * var(--px));
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  -webkit-mask-image: -webkit-radial-gradient(#fff, #000); /* Safari: segura o recorte dos cantos no 3D */
+}
+.rs-verso { transform: rotateY(180deg); }
+.rs-verso .rs-cartao-fundo { transform: scaleX(-1); } /* o mesmo laranja, visto pelo outro lado */
+.rs-verso-marca {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.rs-verso-marca svg { display: block; width: calc(470 * var(--px)); height: calc(132.51 * var(--px)); }
+.rs-verso-marca path { fill: #fff; }
+.rs-verso-marca p {
+  margin-top: calc(40 * var(--px)); color: rgba(255, 255, 255, .7);
+  font: 400 calc(32 * var(--px)) / calc(40 * var(--px)) var(--fonte); letter-spacing: .02em;
+}
+.rs-cartao-fundo {
+  position: absolute; inset: 0;
+  background: #FC7A00 url("../../assets/img/resumo-cartao.webp") 0 0 / 100% 100% no-repeat;
+}
+.rs-cartao-wm, .rs-contorno { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+.rs-cartao-wm path { fill: #000; fill-opacity: .078; }
+.rs-contorno rect { fill: none; stroke: url(#rs-grad-borda); stroke-width: 1.5; }
+
+/* reflexo que atravessa o cartão de vez em quando */
+.rs-brilho {
+  position: absolute; top: -10%; left: -60%; width: 40%; height: 120%; opacity: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .25) 50%, rgba(255, 255, 255, 0));
+}
+
+/* ---------- conteúdo em fluxo ----------
+   Centralizado na altura do cartão (os paddings acertam o print); com mais ou
+   menos linhas continua no meio. */
+.rs-conteudo {
+  position: absolute; inset: 0; box-sizing: border-box;
+  padding: calc(135.16 * var(--px)) 0 calc(140.3 * var(--px)) calc(78.45 * var(--px));
+  display: flex; flex-direction: column; justify-content: center;
+}
+.s-resumo :where(p) { position: relative; top: 0; margin: 0; white-space: nowrap; color: #fff; }
+.s-resumo :where(p) > span { display: inline-block; }
+
+.rs-meu { font: 600 calc(40 * var(--px)) / calc(40 * var(--px)) var(--fonte); }
+.rs-wm { margin-top: calc(40.05 * var(--px)); font: 300 calc(87 * var(--px)) / calc(87 * var(--px)) var(--fonte); }
+.rs-cliente {
+  margin-top: calc(33.66 * var(--px)); width: calc(696.6 * var(--px));
+  white-space: normal; font: 600 calc(48 * var(--px)) / calc(61.3 * var(--px)) var(--fonte);
+}
+.rs-cliente > span { display: inline; }
+.rs-divisor {
+  display: block; flex: none; margin: calc(47.85 * var(--px)) 0 0 calc(1.95 * var(--px));
+  width: calc(694.7 * var(--px)); height: calc(2 * var(--px));
+  background: rgba(255, 255, 255, .76); transform-origin: 0 50%;
+}
+.rs-wm + .rs-divisor { margin-top: calc(81.51 * var(--px)); } /* sem nome do cliente: mesmo vão até o traço */
+
+.rs-grade {
+  display: grid; grid-template-columns: calc(439.3 * var(--px)) calc(257.3 * var(--px));
+  row-gap: calc(35.5 * var(--px)); margin-top: calc(42.48 * var(--px));
+}
+.rs-largo { grid-column: 1 / -1; }
+.rs-rot { font: 400 calc(32 * var(--px)) / calc(40 * var(--px)) var(--fonte); color: rgba(255, 255, 255, .7); }
+.rs-val {
+  margin-top: calc(10.88 * var(--px));
+  font: 600 calc(48 * var(--px)) / calc(61.3 * var(--px)) var(--fonte);
+}
+.rs-largo .rs-val { width: calc(696.6 * var(--px)); white-space: normal; }
+.rs-largo .rs-val > span { display: inline; }
+.rs-val.rs-escuro { color: #373737; }
+.rs-linha-val { display: block; }
+.rs-fixo { position: relative; display: inline-block; }
+.rs-fantasma { visibility: hidden; }
+.rs-n { position: absolute; left: 0; top: 0; }
+
+.rs-rodape { margin-top: calc(36.46 * var(--px)); font: 400 calc(20 * var(--px)) / calc(24 * var(--px)) var(--fonte); color: rgba(255, 255, 255, .7); }
+
+/* ---------- entrada ---------- */
+.s-resumo.ativo .rs-fita    { animation: rs-fita 1.9s cubic-bezier(.5, 0, .2, 1) calc(var(--f) * .25s) both; }
+.s-resumo.ativo .rs-cena    { animation: rs-aparece .35s ease-out .15s both; }
+.s-resumo.ativo .rs-entra   { animation: rs-vira 1.5s .15s both; }
+.s-resumo.ativo .rs-cartao-wm { animation: rs-wm 1.4s var(--entra) .8s both; }
+.s-resumo.ativo .rs-meu > span     { animation: rs-sobe .8s var(--entra) .8s both; }
+.s-resumo.ativo .rs-wm > span      { animation: rs-sobe .8s var(--entra) .87s both; }
+.s-resumo.ativo .rs-cliente > span { animation: rs-sobe .8s var(--entra) .94s both; }
+.s-resumo.ativo .rs-divisor { animation: rs-traco .9s var(--entra) 1.05s both; }
+.s-resumo.ativo .rs-rot > span { animation: rs-sobe .8s var(--entra) calc(1.15s + var(--i) * .11s) both; }
+.s-resumo.ativo .rs-val > span { animation: rs-sobe .8s var(--entra) calc(1.2s + var(--i) * .11s) both; }
+.s-resumo.ativo .rs-rodape > span { animation: rs-sobe .8s var(--entra) calc(1.25s + var(--n) * .11s) both; }
+.s-resumo.ativo .rs-brilho { animation: rs-brilho 6s ease-in-out 2.3s infinite; }
+
+@keyframes rs-fita { from { stroke-dashoffset: var(--de); } to { stroke-dashoffset: 0; } }
+@keyframes rs-aparece { from { opacity: 0; } to { opacity: 1; } }
+/* vira 190° subindo, passa um pouco do ponto e assenta */
+@keyframes rs-vira {
+  0%   { transform: translateY(calc(200 * var(--px))) rotateY(-180deg) scale(.84); animation-timing-function: cubic-bezier(.33, .05, .25, 1); }
+  64%  { transform: translateY(calc(-6 * var(--px))) rotateY(10deg) scale(1.01); animation-timing-function: cubic-bezier(.45, 0, .35, 1); }
+  100% { transform: translateY(0) rotateY(0deg) scale(1); }
+}
+@keyframes rs-wm { from { opacity: 0; transform: translateY(calc(120 * var(--px))); } to { opacity: 1; transform: none; } }
+@keyframes rs-sobe { from { opacity: 0; transform: translateY(calc(36 * var(--px))); } to { opacity: 1; transform: none; } }
+@keyframes rs-traco { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes rs-brilho {
+  0%   { opacity: 1; transform: translateX(0) skewX(-18deg); }
+  30%  { opacity: 1; transform: translateX(420%) skewX(-18deg); }
+  31%, 100% { opacity: 0; transform: translateX(420%) skewX(-18deg); }
+}

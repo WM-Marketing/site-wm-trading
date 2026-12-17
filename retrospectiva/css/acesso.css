@@ -1,0 +1,56 @@
+/* Tela de acesso por código (js/acesso.js). Mesmo fundo escuro das páginas 13 e 14. */
+.acesso {
+  position: absolute; inset: 0; z-index: 30;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #fff; cursor: default; touch-action: manipulation; font-family: var(--fonte);
+  background: #2A2A2A; transition: opacity .6s ease;
+}
+.acesso.saindo { opacity: 0; pointer-events: none; }
+.acesso-fundo {
+  position: absolute; inset: 0; overflow: hidden;
+  background: linear-gradient(150.64deg, rgb(73, 73, 73) 0%, rgb(17, 17, 17) 100%);
+}
+.acesso-wm { position: absolute; left: -38cqw; bottom: 7cqh; width: 176cqw; height: auto; }
+.acesso-wm path { fill: #000; fill-opacity: .13; }
+
+.acesso-caixa { position: relative; width: min(80cqw, 440px); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.acesso-marca { width: 24cqw; height: auto; }
+.acesso-marca path { fill: #FC5000; }
+.acesso-titulo { margin-top: 7cqw; font: 600 8.6cqw/1.05 var(--fonte); letter-spacing: -.01em; }
+.acesso-texto { margin-top: 3.4cqw; max-width: 66cqw; font: 400 max(14px, 4.1cqw)/1.4 var(--fonte); color: rgba(255, 255, 255, .7); }
+.acesso-campo {
+  margin-top: 8cqw; width: 100%; height: max(50px, 14cqw); border-radius: max(12px, 3.6cqw);
+  border: 1.5px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06); outline: none;
+  color: #fff; caret-color: #FC5000; text-align: center; letter-spacing: .14em; text-transform: uppercase;
+  font: 600 max(16px, 5.4cqw)/1 var(--fonte); /* 16 px no mínimo: o iPhone não dá zoom no campo */
+  -webkit-user-select: text; user-select: text; transition: border-color .2s, background .2s;
+}
+.acesso-campo::placeholder { color: rgba(255, 255, 255, .26); letter-spacing: .14em; }
+.acesso-campo:focus { border-color: #FC5000; background: rgba(255, 255, 255, .09); }
+.acesso-botao {
+  margin-top: 3.4cqw; width: 100%; height: max(50px, 14cqw); border: 0; border-radius: max(12px, 3.6cqw);
+  background: #FC5000; color: #fff; cursor: pointer; font: 600 max(16px, 4.6cqw)/1 var(--fonte);
+  transition: background .2s, transform .15s, opacity .2s;
+}
+.acesso-botao:hover { background: #FF6A1F; }
+.acesso-botao:active { transform: scale(.98); }
+.acesso-botao:disabled { opacity: .7; cursor: progress; }
+.acesso-botao:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.acesso-erro { min-height: 2.8em; margin-top: 3.4cqw; font: 400 max(13px, 3.6cqw)/1.4 var(--fonte); color: #FF9B7A; }
+.com-erro .acesso-campo { border-color: #FF6B4A; animation: acesso-treme .4s; }
+.acesso-status { display: none; margin-top: 7cqw; font: 400 max(14px, 4.1cqw)/1.4 var(--fonte); color: rgba(255, 255, 255, .7); }
+.acesso-rodape { position: absolute; bottom: max(20px, 6cqw); font: 400 max(12px, 3.2cqw)/1 var(--fonte); color: rgba(255, 255, 255, .45); }
+
+/* abrindo direto pelo link: só a marca, o título e o aviso */
+.acesso.abrindo .acesso-texto, .acesso.abrindo .acesso-campo, .acesso.abrindo .acesso-botao, .acesso.abrindo .acesso-erro { display: none; }
+.acesso.abrindo .acesso-status { display: block; animation: acesso-pulsa 1.4s ease-in-out infinite; }
+
+/* entrada */
+.acesso-caixa > * { animation: acesso-sobe .8s var(--entra) both; }
+.acesso-caixa > :nth-child(2) { animation-delay: .06s; }
+.acesso-caixa > :nth-child(3) { animation-delay: .12s; }
+.acesso-caixa > :nth-child(n+4) { animation-delay: .18s; }
+@keyframes acesso-sobe { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes acesso-pulsa { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes acesso-treme { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .acesso * { animation: none !important; } }

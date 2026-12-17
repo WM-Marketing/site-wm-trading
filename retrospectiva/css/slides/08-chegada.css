@@ -1,0 +1,143 @@
+/* =====================================================================
+   Página 8 · Onde sua carga chegou
+   Print em 1068 × 1890 = quadro 1080 × 1920 em escala 0,9923, cortado;
+   medidas convertidas para 1080 × 1920.
+   Blauer Nue com kerning, espaçamento 0: título SemiBold 50 e subtítulo
+   Regular 30 (#3A3A3A), nomes SemiBold 50 e números SemiBold 60 (#FC5000),
+   rodapé Regular 40 #5F5F5F com números SemiBold laranja.
+   Linhas a cada 163, risco #D1D1D1 de 2 px a 108 → 972.
+   Sequência (s): marcas .05 / .15 · título .2 · subtítulo .35 ·
+   linhas a partir de .55 (uma a cada .14; o risco corre 1 s e o número
+   chega junto) · rodapé ao fim da última linha
+   ===================================================================== */
+.s-chegada { background: #F1F1F1; font-kerning: normal; }
+.s-chegada .palco { --largura: 1080; }
+
+/* fundo: degradê na diagonal do quadro, 255 no canto de cima → 226,3 no de baixo
+   (erro médio 0,5 nível; o mesmo da página 6). Caixa 30% maior: o palco vai de 18,75% a 81,25%. */
+.chg-fundo {
+  position: absolute; inset: -30%;
+  background: linear-gradient(150.64deg, #fff 19.23%, rgb(217.66, 217.66, 217.66) 100%);
+}
+
+/* "WM" cortado no alto (preso ao canto de cima à direita) e embaixo (canto de baixo à esquerda) */
+.chg-wm {
+  position: absolute;
+  left: calc(var(--x) * var(--px) + var(--dx)); top: calc(var(--y) * var(--px) + var(--dy));
+  width: calc(var(--w) * var(--px)); height: calc(var(--h) * var(--px));
+  translate: calc(var(--arraste) * var(--k) * 1080 * var(--px)) 0;
+}
+.chg-wm-entra, .chg-wm-mare, .chg-wm svg { display: block; width: 100%; height: 100%; }
+.chg-wm svg { overflow: visible; }
+/* no arraste, as duas marcas andam em sentidos opostos */
+.chg-wm-topo { --dx: var(--sobra-x); --dy: calc(-1 * var(--sobra-y)); --k: -.06; }
+.chg-wm-base { --dx: calc(-1 * var(--sobra-x)); --dy: var(--sobra-y); --k: .1; }
+
+/* ---------- textos ---------- */
+.s-chegada p { margin: 0; white-space: nowrap; }
+.s-chegada p > span { display: inline-block; }
+.chg-fixo { position: relative; display: inline-block; }
+.chg-fantasma { visibility: hidden; }
+.chg-fixo > span:last-child { position: absolute; right: 0; top: 0; }
+
+.chg-topo { position: absolute; inset: 0; translate: calc(var(--arraste) * -.025 * 1080 * var(--px)) 0; }
+.chg-titulo, .chg-sub { position: absolute; left: calc(107.2 * var(--px)); color: #3A3A3A; }
+.chg-titulo { top: calc(412.87 * var(--px)); font: 600 calc(50 * var(--px)) / 1 var(--fonte); }
+.s-chegada .chg-sub {
+  top: calc(489.65 * var(--px)); width: calc(780 * var(--px)); white-space: normal;
+  font: 400 calc(30 * var(--px)) / calc(34 * var(--px)) var(--fonte);
+}
+.s-chegada .chg-sub > span { display: inline; }
+
+/* ---------- lista + rodapé em fluxo ----------
+   Com 5 locais ocupa 620,43 → 1525,6, exatamente como no print. Com menos
+   locais o bloco fica centralizado nesse espaço. */
+.chg-lista {
+  position: absolute; left: 0; right: 0; top: calc(620.43 * var(--px)); height: calc(905.17 * var(--px));
+  display: flex; flex-direction: column; justify-content: center;
+}
+/* linha de 163: nome e número centralizados nos primeiros 162,86 (centro a 81,43);
+   no arraste, cada linha anda um pouco mais que a de cima */
+.chg-linha {
+  position: relative; flex: none; box-sizing: border-box; height: calc(163 * var(--px));
+  padding: 0 calc(108 * var(--px)) calc(.14 * var(--px));
+  display: flex; align-items: center;
+  translate: calc(var(--arraste) * (.03 + var(--i) * .02) * 1080 * var(--px)) 0;
+}
+.s-chegada .chg-nome {
+  position: relative; top: 0; flex: 0 1 auto; min-width: 0; white-space: normal; color: #FC5000;
+  font: 600 calc(50 * var(--px)) / calc(55 * var(--px)) var(--fonte);
+}
+.s-chegada .chg-nome > span { display: inline; }
+/* nome com mais de 24 caracteres: 40 px, quebrando em linhas */
+.s-chegada .chg-longo .chg-nome { font-size: calc(40 * var(--px)); line-height: calc(44 * var(--px)); }
+.s-chegada .chg-num {
+  position: relative; top: 0; flex: none; margin-left: auto; padding-left: calc(40 * var(--px));
+  color: #FC5000; font: 600 calc(60 * var(--px)) / 1 var(--fonte); transform-origin: 100% 60%;
+}
+.chg-risco {
+  position: absolute; left: calc(108 * var(--px)); top: calc(161 * var(--px));
+  width: calc(864 * var(--px)); height: calc(2 * var(--px)); background: #D1D1D1;
+}
+/* cometa laranja na ponta do risco enquanto ele corre */
+.chg-risco::after {
+  content: ""; position: absolute; left: 0; top: 0; height: 100%; width: calc(180 * var(--px)); opacity: 0;
+  background: linear-gradient(90deg, rgb(252 80 0 / 0), #FC5000);
+}
+
+/* ---------- rodapé ---------- */
+.chg-rodape-caixa {
+  flex: none; margin-top: calc(50.17 * var(--px)); padding: 0 calc(108 * var(--px));
+  translate: calc(var(--arraste) * .14 * 1080 * var(--px)) 0;
+}
+.s-chegada .chg-rodape {
+  position: relative; top: 0; white-space: normal; color: #5F5F5F;
+  font: 400 calc(40 * var(--px)) / 1 var(--fonte);
+}
+.chg-rodape b { font-weight: 600; color: #FC5000; }
+
+/* =====================================================================
+   Entrada (só quando a página está .ativo)
+   ===================================================================== */
+.s-chegada.ativo .chg-wm-topo .chg-wm-entra { animation: chg-wm-dir 1.6s var(--entra) .05s both; }
+.s-chegada.ativo .chg-wm-base .chg-wm-entra { animation: chg-wm-esq 1.6s var(--entra) .15s both; }
+/* depois, as marcas balançam devagar, como maré */
+.s-chegada.ativo .chg-wm-topo .chg-wm-mare { animation: chg-mare-esq 7s ease-in-out 1.7s infinite alternate; }
+.s-chegada.ativo .chg-wm-base .chg-wm-mare { animation: chg-mare-dir 8s ease-in-out 1.8s infinite alternate; }
+.s-chegada.ativo .chg-titulo > span { animation: chg-sobe .8s var(--entra) .2s both; }
+.s-chegada.ativo .chg-sub { animation: chg-sobe .8s var(--entra) .35s both; }
+
+/* linha i: o risco corre da esquerda para a direita com o cometa; o nome se revela;
+   o número conta enquanto o risco corre e dá um pulo quando ele chega */
+.s-chegada.ativo .chg-risco { animation: chg-risca 1s cubic-bezier(.65, 0, .25, 1) calc(.55s + var(--i) * .14s) both; }
+.s-chegada.ativo .chg-risco::after {
+  animation: chg-cometa 1s cubic-bezier(.65, 0, .25, 1) calc(.55s + var(--i) * .14s) both,
+             chg-apaga .5s ease-out calc(1.55s + var(--i) * .14s) forwards;
+}
+.s-chegada.ativo .chg-nome { animation: chg-nome .9s var(--entra) calc(.6s + var(--i) * .14s) both; }
+.s-chegada.ativo .chg-num {
+  animation: chg-num .5s var(--entra) calc(.65s + var(--i) * .14s) both,
+             chg-chega .55s cubic-bezier(.3, 1.6, .5, 1) calc(1.45s + var(--i) * .14s) forwards;
+}
+.s-chegada.ativo .chg-rodape { animation: chg-sobe .9s var(--entra) calc(.55s + (var(--n) - 1) * .14s + .75s) both; }
+
+@keyframes chg-wm-dir { from { opacity: 0; transform: translateX(calc(220 * var(--px))); } to { opacity: 1; transform: none; } }
+@keyframes chg-wm-esq { from { opacity: 0; transform: translateX(calc(-220 * var(--px))); } to { opacity: 1; transform: none; } }
+@keyframes chg-mare-esq { to { transform: translateX(calc(-16 * var(--px))); } }
+@keyframes chg-mare-dir { to { transform: translateX(calc(16 * var(--px))); } }
+@keyframes chg-sobe { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
+@keyframes chg-risca {
+  from { clip-path: inset(calc(-10 * var(--px)) 100% calc(-10 * var(--px)) 0); }
+  to   { clip-path: inset(calc(-10 * var(--px)) 0 calc(-10 * var(--px)) 0); }
+}
+@keyframes chg-cometa {
+  from { opacity: 1; transform: translateX(calc(-180 * var(--px))); }
+  to   { opacity: 1; transform: translateX(calc(684 * var(--px))); }
+}
+@keyframes chg-apaga { to { opacity: 0; } }
+@keyframes chg-nome {
+  from { transform: translateX(calc(-36 * var(--px))); clip-path: inset(-40% 100% -40% 0); }
+  to   { transform: none; clip-path: inset(-40% -10% -40% -10%); }
+}
+@keyframes chg-num { from { opacity: 0; transform: translateY(calc(26 * var(--px))); } to { opacity: 1; transform: none; } }
+@keyframes chg-chega { 0% { transform: none; } 40% { transform: scale(1.12); } 100% { transform: none; } }
