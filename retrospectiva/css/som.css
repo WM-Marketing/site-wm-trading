@@ -1,0 +1,23 @@
+/* Botão de som (js/som.js): à direita da barra de progresso, na altura dela (y 86,5 do print). */
+.som-palco { --largura: 1080; pointer-events: none; z-index: 6; }
+.som-botao {
+  position: absolute; left: calc(895 * var(--px)); top: calc(54 * var(--px));
+  width: calc(65 * var(--px)); height: calc(65 * var(--px)); padding: 0;
+  border: 0; border-radius: 50%; background: rgba(0, 0, 0, .22); color: #fff;
+  pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background .3s, color .3s, transform .15s;
+  animation: som-aparece .6s ease .6s both;
+}
+.som-botao::before { content: ""; position: absolute; inset: -40%; } /* área de toque maior que o desenho */
+.som-botao:active { transform: scale(.9); }
+.som-botao:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.som-botao svg { display: block; width: 62%; height: 62%; margin: 19%; overflow: visible; }
+.som-botao path { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.som-botao .som-alto { fill: currentColor; stroke-width: 1.2; }
+.som-botao .som-x { display: none; }
+.som-botao.desligado .som-ondas { display: none; }
+.som-botao.desligado .som-x { display: inline; }
+.som-botao.desligado { opacity: .75; }
+.som-palco.clara .som-botao { background: rgba(4, 4, 4, .08); color: #040404; }
+@keyframes som-aparece { from { opacity: 0; } }
+#app.estatico .som-palco { display: none; }

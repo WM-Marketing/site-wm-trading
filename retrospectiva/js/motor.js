@@ -154,6 +154,8 @@
       s.el.removeAttribute("aria-hidden");
       atualizarBarra(k);
       if (s.def && s.def.entrar) s.def.entrar(s.el, dados);
+      // avisa quem acompanha a página (trilha sonora: js/som.js)
+      try { document.dispatchEvent(new CustomEvent("retro:pagina", { detail: { indice: k, id: paginas[k].id, tema: s.def && s.def.tema } })); } catch (e) {}
 
       if (anterior) {
         anterior.el.classList.add("saindo");
