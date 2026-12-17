@@ -9,11 +9,11 @@
    Faixas: catálogo de música da Magnific (ids 6774, 5125 e 6834). */
 (function () {
   var TRILHAS = {
-    principal: "assets/som/principal.mp3",   // The Long Move — páginas 1 a 10
-    revelacao: "assets/som/revelacao.mp3",   // Groove Magnet — personalidade e comparações
+    principal: "assets/som/principal.mp3",   // The Long Move — páginas 1 a 8
+    revelacao: "assets/som/revelacao.mp3",   // Groove Magnet — páginas 9 a 12 (contêineres, tempos, personalidade, comparações)
     fechamento: "assets/som/fechamento.mp3"  // Carried by Light — ranking, cartão-resumo e até o próximo ano
   };
-  var MOMENTOS = { personalidade: "revelacao", comparacoes: "revelacao", ranking: "fechamento", resumo: "fechamento", proximo: "fechamento" };
+  var MOMENTOS = { conteineres: "revelacao", tempos: "revelacao", personalidade: "revelacao", comparacoes: "revelacao", ranking: "fechamento", resumo: "fechamento", proximo: "fechamento" };
   var VOLUME = 0.6, ENTRADA = 2.5, TROCA = 1.4, GUARDA = "retro-som";
 
   var q = new URLSearchParams(location.search);
