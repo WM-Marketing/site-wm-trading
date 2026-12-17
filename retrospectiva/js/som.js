@@ -4,7 +4,7 @@
    - Botão de som no canto de cima; desligado, fica desligado nas próximas visitas.
    - Troca de faixa entre páginas com uma passa para a outra (sem corte seco).
    - Volume pelo Web Audio (no iPhone o volume do <audio> não muda por código).
-     Com o iPhone no silencioso, ele segue o aparelho e não toca.
+     Toca mesmo com o iPhone no silencioso (sessão de áudio "playback", iOS 17 ou mais novo).
    - Sem som em ?estatico e em ?mudo.
    Faixas: catálogo de música da Magnific (ids 6774, 5125 e 6834). */
 (function () {
@@ -14,7 +14,7 @@
     fechamento: "assets/som/fechamento.mp3"  // Carried by Light — ranking, cartão-resumo e até o próximo ano
   };
   var MOMENTOS = { conteineres: "revelacao", tempos: "revelacao", personalidade: "revelacao", comparacoes: "revelacao", ranking: "fechamento", resumo: "fechamento", proximo: "fechamento" };
-  var VOLUME = 0.6, ENTRADA = 2.5, TROCA = 1.4, GUARDA = "retro-som";
+  var VOLUME = 0.6, ENTRADA = 7, TROCA = 1.4, GUARDA = "retro-som";
 
   var q = new URLSearchParams(location.search);
   if (q.has("estatico") || q.has("mudo")) return;
@@ -26,6 +26,8 @@
   function agora() { return ctx ? ctx.currentTime : 0; }
 
   function criar() {
+    // "playback": o som da página não obedece a chave de silencioso do iPhone (como um app de música)
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
     var AC = window.AudioContext || window.webkitAudioContext;
     if (AC) { try { ctx = new AC(); } catch (e) { ctx = null; } }
     Object.keys(TRILHAS).forEach(function (nome) {
@@ -49,7 +51,10 @@
     clearTimeout(f.timer);
     if (f.ganho) {
       var g = f.ganho.gain, t = agora();
-      g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(alvo, t + seg);
+      g.cancelScheduledValues(t); g.setValueAtTime(g.value, t);
+      // entrada longa: sobe devagar no começo e acelera no fim (o ouvido sente o volume em escala log)
+      if (seg >= 3 && alvo > g.value) g.linearRampToValueAtTime(g.value + (alvo - g.value) * 0.22, t + seg * 0.6);
+      g.linearRampToValueAtTime(alvo, t + seg);
     } else {
       var v0 = f.el.volume, t0 = performance.now();
       (function passo() {
