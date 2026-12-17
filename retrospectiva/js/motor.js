@@ -20,12 +20,11 @@
   });
 
   /* Conta um número de 0 até "fim" dentro de "alvo" (ex.: 0,0 → 567,3), desacelerando no fim.
-     Sem movimento (?estatico ou preferência do sistema), mostra o valor final direto. */
+     Em ?estatico mostra o valor final direto. */
   Retro.contar = function (pagina, alvo, fim, casas, atraso, duracao) {
     var F = window.F;
     cancelAnimationFrame(alvo._contagem);
-    var semMovimento = document.getElementById("app").classList.contains("estatico") ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var semMovimento = document.getElementById("app").classList.contains("estatico");
     if (semMovimento) { alvo.textContent = F.num(fim, casas); return; }
     alvo.textContent = F.num(0, casas);
     var t0 = performance.now() + atraso;

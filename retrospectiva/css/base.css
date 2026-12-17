@@ -128,9 +128,5 @@ body {
 
 .erro { color: #fff; font: 400 16px/1.4 var(--fonte); padding: 2em; text-align: center; }
 
-@media (prefers-reduced-motion: reduce) {
-  .slide *, .slide *::before, .slide *::after {
-    animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
-  }
-  #trilho { transition-duration: .25s; }
-}
+/* "Reduzir Movimento" ligado no aparelho: as páginas continuam animando (a
+   retrospectiva é a animação). Só sai o giro 3D do cartão da página 14 (ver 14-resumo.css). */

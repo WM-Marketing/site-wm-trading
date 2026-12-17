@@ -131,6 +131,7 @@
 .s-resumo.ativo .rs-rot > span { animation: rs-sobe .8s var(--entra) calc(1.15s + var(--i) * .11s) both; }
 .s-resumo.ativo .rs-val > span { animation: rs-sobe .8s var(--entra) calc(1.2s + var(--i) * .11s) both; }
 .s-resumo.ativo .rs-rodape > span { animation: rs-sobe .8s var(--entra) calc(1.25s + var(--n) * .11s) both; }
+@media (prefers-reduced-motion: reduce) { .s-resumo.ativo .rs-entra { animation: none; } } /* sem giro 3D: o cartão só aparece */
 .s-resumo.ativo .rs-brilho { animation: rs-brilho 6s ease-in-out 2.3s infinite; }
 
 @keyframes rs-fita { from { stroke-dashoffset: var(--de); } to { stroke-dashoffset: 0; } }
