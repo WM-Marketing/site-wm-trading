@@ -1,0 +1,89 @@
+/* =====================================================================
+   Página 15 · Até 2027 (encerramento) — sem print; medidas em 1080 × 1920.
+   Laranja da marca com luz no alto · "Obrigado, <cliente>." SemiBold 48 ·
+   ano SemiBold 330 com o último dígito em odômetro · título Light 76 ·
+   texto Regular 38 a 80% · botão "Rever" · marca WM branca 300 de largura.
+   Sequência (s): textos de .3 · rota se desenha de .6 a 2,3 · dígito gira em
+   1,5 · pulinho do ano em 2,35 · título 2,3 · texto 2,45 · botão 2,7 · marca 2,9 ·
+   ponto viaja pela rota a cada 7 s
+   ===================================================================== */
+.s-proximo { background: #FC5000; font-kerning: normal; color: #fff; }
+.s-proximo .palco { --largura: 1080; }
+.s-proximo :where(p) { margin: 0; }
+
+.px-fundo {
+  position: absolute; inset: -30%;
+  background:
+    radial-gradient(60% 40% at 50% 30%, rgba(255, 160, 90, .55), rgba(255, 160, 90, 0) 70%),
+    linear-gradient(160deg, #FF6A1F 0%, #FC5000 45%, #B93300 100%);
+}
+
+/* rota pontilhada, um pouco mais ao fundo no arraste */
+.px-rota {
+  position: absolute; left: 0; top: 0; width: calc(1080 * var(--px)); height: calc(1920 * var(--px));
+  overflow: visible; translate: calc(var(--arraste) * -.05 * 1080 * var(--px)) 0;
+}
+.px-rota-linha { fill: none; stroke: rgba(255, 255, 255, .5); stroke-width: 9; stroke-linecap: round; stroke-dasharray: .1 30; }
+.px-rota-mascara { fill: none; stroke: #fff; stroke-width: 40; }
+.px-rota-ponto { fill: #fff; opacity: 0; filter: drop-shadow(0 0 10px rgba(255, 255, 255, .9)); }
+
+.px-conteudo {
+  position: absolute; left: 0; top: calc(300 * var(--px)); width: calc(1080 * var(--px));
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.px-conteudo p > span { display: inline-block; text-wrap: balance; }
+.px-obrigado { font: 600 calc(48 * var(--px)) / calc(60 * var(--px)) var(--fonte); }
+.px-ano {
+  margin-top: calc(10 * var(--px));
+  font: 600 calc(330 * var(--px)) / 1 var(--fonte); letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.px-odo { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; clip-path: inset(0 -30%); overflow: clip; }
+.px-rolo { display: flex; flex-direction: column; }
+.px-rolo > span { display: block; height: 1em; }
+.px-titulo {
+  margin-top: calc(70 * var(--px)); width: calc(860 * var(--px));
+  font: 300 calc(76 * var(--px)) / calc(88 * var(--px)) var(--fonte); letter-spacing: -.01em;
+}
+.px-texto {
+  margin-top: calc(34 * var(--px)); width: calc(780 * var(--px));
+  font: 400 calc(38 * var(--px)) / calc(54 * var(--px)) var(--fonte); color: rgba(255, 255, 255, .82);
+}
+
+.px-rever {
+  position: absolute; left: 50%; top: calc(1340 * var(--px)); transform: translateX(-50%);
+  display: flex; align-items: center; gap: calc(18 * var(--px));
+  height: calc(104 * var(--px)); padding: 0 calc(50 * var(--px)) 0 calc(42 * var(--px));
+  border: calc(2.5 * var(--px)) solid rgba(255, 255, 255, .75); border-radius: calc(52 * var(--px));
+  background: rgba(255, 255, 255, .12); color: #fff; cursor: pointer; white-space: nowrap;
+  font: 600 calc(34 * var(--px)) / 1 var(--fonte); -webkit-tap-highlight-color: transparent;
+  transition: background .25s;
+}
+.px-rever:hover { background: rgba(255, 255, 255, .22); }
+.px-rever:active { background: rgba(255, 255, 255, .3); }
+.px-rever svg { width: calc(40 * var(--px)); height: calc(40 * var(--px)); }
+.px-rever path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.px-marca {
+  position: absolute; left: 0; top: calc(1590 * var(--px)); width: calc(1080 * var(--px));
+  display: flex; flex-direction: column; align-items: center;
+}
+.px-marca svg { width: calc(300 * var(--px)); height: auto; display: block; }
+.px-marca path { fill: #fff; }
+.px-marca p { margin-top: calc(30 * var(--px)); font: 400 calc(28 * var(--px)) / 1 var(--fonte); color: rgba(255, 255, 255, .75); letter-spacing: .02em; }
+
+/* ---------- entrada ---------- */
+.s-proximo.ativo .px-obrigado > span { animation: px-sobe .9s var(--entra) .3s both; }
+.s-proximo.ativo .px-ano > span     { animation: px-sobe 1s var(--entra) .42s both, px-pulo .6s ease-out 2.35s; }
+.s-proximo.ativo .px-rolo          { animation: px-gira .95s cubic-bezier(.65, 0, .25, 1.18) 1.5s both; }
+.s-proximo.ativo .px-rota-mascara  { animation: px-traca 1.7s cubic-bezier(.45, 0, .2, 1) .6s both; }
+.s-proximo.ativo .px-titulo > span { animation: px-sobe .9s var(--entra) 2.3s both; }
+.s-proximo.ativo .px-texto > span  { animation: px-sobe .9s var(--entra) 2.45s both; }
+.s-proximo.ativo .px-rever         { animation: px-aparece .8s var(--entra) 2.7s both; }
+.s-proximo.ativo .px-marca         { animation: px-aparece .9s var(--entra) 2.9s both; }
+
+@keyframes px-sobe { from { opacity: 0; transform: translateY(calc(60 * var(--px))); } }
+@keyframes px-aparece { from { opacity: 0; translate: 0 calc(40 * var(--px)); } }
+@keyframes px-gira { to { transform: translateY(-50%); } }
+@keyframes px-pulo { 40% { transform: scale(1.04); } }
+@keyframes px-traca { from { stroke-dashoffset: var(--L); } to { stroke-dashoffset: 0; } }

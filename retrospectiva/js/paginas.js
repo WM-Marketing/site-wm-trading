@@ -92,6 +92,8 @@
       return [["Embarquei", F.milhoes(d.embarcado.usdMi, "US$")], ["Processos", F.num(d.processos.total)],
               ["Contêineres", F.num(d.conteineres.total)], ["Mês mais intenso", F.mes(d.meses.pico.mes)],
               ["Produto mais tocado", d.produtos.top[0].nome], ["Personalidade", d.personalidade.nome]];
-    } }
+    } },
+
+    { id: "proximo", titulo: "Até o próximo ano" }
   ];
 })();

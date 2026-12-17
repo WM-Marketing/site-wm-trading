@@ -10,10 +10,10 @@
 (function () {
   var TRILHAS = {
     principal: "assets/som/principal.mp3",   // The Long Move — páginas 1 a 10
-    revelacao: "assets/som/revelacao.mp3",   // Groove Magnet — personalidade, comparações e ranking
-    fechamento: "assets/som/fechamento.mp3"  // Carried by Light — cartão-resumo
+    revelacao: "assets/som/revelacao.mp3",   // Groove Magnet — personalidade e comparações
+    fechamento: "assets/som/fechamento.mp3"  // Carried by Light — ranking, cartão-resumo e até o próximo ano
   };
-  var MOMENTOS = { personalidade: "revelacao", comparacoes: "revelacao", ranking: "revelacao", resumo: "fechamento" };
+  var MOMENTOS = { personalidade: "revelacao", comparacoes: "revelacao", ranking: "fechamento", resumo: "fechamento", proximo: "fechamento" };
   var VOLUME = 0.6, ENTRADA = 2.5, TROCA = 1.4, GUARDA = "retro-som";
 
   var q = new URLSearchParams(location.search);
