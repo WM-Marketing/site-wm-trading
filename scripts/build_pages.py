@@ -133,7 +133,7 @@ def url_publica(caminho_relativo):
     WordPress publicava e que o Google tem indexada:
 
         index.html               ->  /
-        about.html               ->  /about/
+        quem-somos.html          ->  /quem-somos/
         blog/aco-sucesso.html    ->  /blog/aco-sucesso/
         segmentos/index.html     ->  /segmentos/
 
@@ -3012,7 +3012,7 @@ def main():
     print("\nGenerating Institutional Pages...")
     
     # 6A. ABOUT
-    print(" - compiling about.html...")
+    print(" - compiling quem-somos.html...")
     # A diagramacao da /about/ e exclusiva (layout aprovado no Figma) e vive em
     # css/quem-somos.css + js/quem-somos.js, entregues por extra_head/extra_scripts.
     # O corpo continua AQUI, no gerador, para a pagina seguir recebendo as correcoes
@@ -3361,7 +3361,7 @@ def main():
       </div>
     </section>
     """
-    render_html_page(os.path.join(ROOT_DIR, "about.html"), "Quem somos", "Conheça a história e os diferenciais da WM Trading.", about_body, head_tpl, header_tpl, footer_tpl, extra_head=about_head, extra_scripts=about_scripts)
+    render_html_page(os.path.join(ROOT_DIR, "quem-somos.html"), "Quem somos", "Conheça a história e os diferenciais da WM Trading.", about_body, head_tpl, header_tpl, footer_tpl, extra_head=about_head, extra_scripts=about_scripts)
     
     # 6B. CARREIRAS
     print(" - compiling carreiras.html...")
@@ -4172,7 +4172,7 @@ Se você tiver alguma pergunta sobre esta Política de Privacidade ou as prátic
             <p class="card-desc">E-books e infográficos sobre DUIMP, regime de cotas, impostos de importação e mais.</p>
           </div>
           <div class="benefit-card">
-            <h3 class="card-title"><a href="/about/">Quem somos</a></h3>
+            <h3 class="card-title"><a href="/quem-somos/">Quem somos</a></h3>
             <p class="card-desc">A história da WM Trading, os números da operação e a certificação ISO 9001.</p>
           </div>
           <div class="benefit-card">

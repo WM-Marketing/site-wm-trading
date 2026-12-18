@@ -299,7 +299,7 @@ ACEITE_OPCIONAL = "aceite_marketing"
 AMOSTRA_REDIRECTS = [
     ("/contato/", "/fale-conosco/"),
     ("/wm-cast/", "/podcast/"),
-    ("/sobre/", "/about/"),
+    ("/sobre/", "/quem-somos/"),
     ("/falcon-8x/", "/aeronaves/falcon-8x/"),
     ("/duimp/", "/ebooks/duimp/"),
     ("/blog/tag/importacao/", "/blog/"),

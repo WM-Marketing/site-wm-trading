@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WM Trading — Quem somos (/about/)
+   WM Trading — Quem somos (/quem-somos/)
    --------------------------------------------------------------------------
    1) Entrada suave dos blocos ao rolar, no mesmo padrão da home.
    2) Animação dos gráficos do índice de satisfação.

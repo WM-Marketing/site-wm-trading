@@ -412,6 +412,9 @@ ROTULOS_MENU_EN = {
     "Materiais e Infogr\u00e1ficos": "Materials and Infographics",
     # quem somos / contato
     "Sobre n\u00f3s": "About Us",
+    # 18/12/2026: o item do menu passou a se chamar Quem somos (a URL virou
+    # /quem-somos/); em ingles os dois continuam About Us.
+    "Quem somos": "About Us",
     "Trabalhe conosco": "Careers",
     "Fale conosco": "Contact Us",
     "Unidades": "Units",
@@ -1247,9 +1250,9 @@ def quem_somos_em_ingles(pagina):
         print("  AVISO: dicionario ingles vazio — /en/about/ nao foi gerada")
         return None
 
-    origem = os.path.join(ROOT, "about.html")
+    origem = os.path.join(ROOT, "quem-somos.html")
     if not os.path.exists(origem):
-        print("  AVISO: about.html nao existe — rode o build_pages.py antes")
+        print("  AVISO: quem-somos.html nao existe — rode o build_pages.py antes")
         return None
     html = open(origem, encoding="utf-8").read()
 

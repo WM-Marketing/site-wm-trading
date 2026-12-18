@@ -4,7 +4,7 @@ const translations = {
     'nav.segments':  'Segmentos',
     'nav.solutions': 'Soluções',
     'nav.content':   'Conteúdo',
-    'nav.about':     'Quem somos',
+    'nav.about':     'Sobre nós',
     'nav.careers':   'Trabalhe conosco',
     'nav.contact':   'Contato',
     'nav.client':    'Área do cliente',
@@ -122,7 +122,7 @@ const translations = {
     'f.sol4': 'Assessoria Aduaneira',
     'f.wm':   'A WM',
     'f.wm1':  'Carreiras',
-    'f.wm2':  'Sobre nós',
+    'f.wm2':  'Quem somos',
     'f.wm3':  'Compliance',
     'f.segments': 'Segmentos',
     'f.content':  'Conteúdos',
@@ -138,7 +138,7 @@ const translations = {
     'f.cta':    'Simplifique<br>suas importações<br>aqui.',
     'f.ctabtn': 'Falar com especialista →',
 
-    // ---- /about/ (Quem somos) — portugues
+    // ---- /quem-somos/ (Quem somos) — portugues
     'qs.eyebrow': 'Conheça nossa história',
     'qs.h1': 'Desde 2004 conectando mercados, movimentando negócios e aproximando pessoas.',
     'qs.claim': 'A <strong>WM</strong> carrega no centro do seu DNA<br> a busca incessante pela <strong>excelência</strong> e<br> <strong>agilidade em todas as entregas.</strong>',
@@ -326,7 +326,7 @@ const translations = {
     'f.cta':    'Simplify<br>your imports<br>here.',
     'f.ctabtn': 'Talk to a specialist →',
 
-    // ---- /about/ (Quem somos) — ingles
+    // ---- /quem-somos/ (Quem somos) — ingles
     'qs.eyebrow': 'Get to know our story',
     'qs.h1': 'Since 2004 connecting markets, moving business forward and bringing people closer.',
     'qs.claim': '<strong>WM</strong> carries at the core of its DNA<br> the relentless pursuit of <strong>excellence</strong> and<br> <strong>agility in every delivery.</strong>',
@@ -474,7 +474,7 @@ function paginaNoOutroIdioma(lang) {
 
 document.addEventListener('DOMContentLoaded', function() {
   /* Numa pagina que TEM irma no outro idioma, quem manda e a pagina, nao a
-     preferencia guardada no navegador. Sem isto: o visitante clica EN em /about/,
+     preferencia guardada no navegador. Sem isto: o visitante clica EN em /quem-somos/,
      vai para /en/about/ (e 'en' fica guardado), depois cai numa pagina em portugues
      e o botao passa a oferecer "voltar para PT" — ele precisaria de DOIS cliques
      (EN -> PT -> EN) para chegar na versao em ingles. Pego no teste local.

@@ -182,7 +182,7 @@
     },
     {
       "source": "/en/new-brand/",
-      "destination": "/about/",
+      "destination": "/quem-somos/",
       "permanent": true
     },
     {
@@ -597,12 +597,12 @@
     },
     {
       "source": "/sobre/",
-      "destination": "/about/",
+      "destination": "/quem-somos/",
       "permanent": true
     },
     {
-      "source": "/quem-somos/",
-      "destination": "/about/",
+      "source": "/about/",
+      "destination": "/quem-somos/",
       "permanent": true
     },
     {
@@ -817,7 +817,7 @@
     },
     {
       "source": "/company/",
-      "destination": "/about/",
+      "destination": "/quem-somos/",
       "permanent": true
     },
     {
