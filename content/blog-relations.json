@@ -3,6 +3,7 @@
     "description": "Relações editoriais curadas para o bloco Conteúdos relacionados. Rascunhos e relações entre idiomas não devem ser incluídos.",
     "version": 2
   },
+  "reforma-tributaria-adiada-marco-2027": { "related": ["reforma-tributaria-importacao", "custo-de-importacao-reforma-tributaria"] },
   "importacao-bikes-veiculos-eletricos-cresce": { "related": ["importacao-de-veiculos-eletricos", "cotas-de-importacao-veiculos-eletricos", "ncm-importacoes"] },
   "importacao-aco-bruto-produtos-transformados": { "related": ["importacao-de-niquel-dobrou", "importacao-aco"] },
   "importacao-maquinas-impressao-3d-cresce": { "related": ["importacao-maquinas-seguranca", "imposto-importacao-maquinas-equipamentos-zerado"] },
