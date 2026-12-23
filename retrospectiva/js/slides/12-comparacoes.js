@@ -16,9 +16,10 @@
   function fixo(txt) {
     return '<span class="cmp-fixo"><span class="cmp-fantasma">' + txt + '</span><span class="cmp-n">' + txt + '</span></span>';
   }
-  function icone(nome) {
-    var c = ICONES[nome];
-    return '<div class="cmp-icone cmp-icone-' + nome + '" style="--x:' + c.x + ';--w:' + c.w + ';--h:' + c.h + ';--dy:' + c.dy + '">' +
+  /* bloco.foto ({src, x, w, h}): imagem do cliente no lugar do ícone padrão */
+  function icone(nome, foto) {
+    var c = foto || ICONES[nome];
+    return '<div class="cmp-icone cmp-icone-' + nome + '" style="--x:' + c.x + ';--w:' + c.w + ';--h:' + c.h + ';--dy:' + (c.dy || 0) + '">' +
       '<div class="cmp-icone-entra"><img src="' + c.src + '" alt="" draggable="false"></div></div>';
   }
   Retro.slide("comparacoes", {
@@ -32,7 +33,7 @@
         leitor.push(b.texto);
         return (i ? '<i class="cmp-risco" style="--i:' + i + '"></i>' : '') +
           '<div class="cmp-bloco" style="--i:' + i + '"' + (b.grande ? '' : ' data-fim="' + b.n + '" data-casas="' + b.casas + '"') + '>' +
-            icone(b.icone) +
+            icone(b.icone, b.foto) +
             '<p class="cmp-num" data-base="87"><span>' + grande + '</span></p>' +
             '<p class="cmp-texto" data-base="32.7"><span>' + F.esc(b.texto) + '</span></p>' +
           '</div>';

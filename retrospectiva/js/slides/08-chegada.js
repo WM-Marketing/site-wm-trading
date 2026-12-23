@@ -60,18 +60,21 @@
           '<i class="chg-risco"></i>' +
         '</div>';
       }).join("");
+      /* título e subtítulo: com lista, ficam logo acima da primeira linha (medidas a partir do topo dela) */
+      function topo(b1, b2) {
+        return '<div class="chg-topo" aria-hidden="true">' +
+          '<p class="chg-titulo" data-base="' + b1 + '"><span>' + F.esc(c.titulo) + '</span></p>' +
+          '<p class="chg-sub" data-base="' + b2 + '"><span>' + F.esc(c.sub) + '</span></p>' +
+        '</div>';
+      }
       return '' +
 '<div class="palco">' +
   '<div class="chg-fundo" aria-hidden="true"></div>' +
   MARCAS.map(marca).join("") +
   '<p class="so-leitor">' + F.esc(leitor) + '</p>' +
   rotaHtml +
-  '<div class="chg-topo" aria-hidden="true">' +
-    '<p class="chg-titulo" data-base="454.87"><span>' + F.esc(c.titulo) + '</span></p>' +
-    '<p class="chg-sub" data-base="516.85"><span>' + F.esc(c.sub) + '</span></p>' +
-  '</div>' +
-  (c.mapa ? window.RETRO_MAPA.montar(c.mapa, F) :
-  '<div class="chg-lista" aria-hidden="true" style="--n:' + lista.length + '">' + linhas +
+  (c.mapa ? topo(541, 603) + window.RETRO_MAPA.montar(c.mapa, F) :
+  '<div class="chg-lista" aria-hidden="true" style="--n:' + lista.length + '">' + topo(-125.56, -63.58) + linhas +
     (partes.length ? '<div class="chg-rodape-caixa"><p class="chg-rodape" data-base="33.6">' + partes.join(" e ") + '</p></div>' : '') +
   '</div>') +
 '</div>';

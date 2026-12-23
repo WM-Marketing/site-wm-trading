@@ -35,17 +35,20 @@
 .prd-titulo { top: calc(208.4 * var(--px)); font: 600 calc(40 * var(--px)) / 1 var(--fonte); }
 .prd-sub    { top: calc(272.79 * var(--px)); font: 400 calc(30 * var(--px)) / 1 var(--fonte); }
 .s-produtos .prd-rodape {
-  top: calc(1722.6 * var(--px)); width: calc(740 * var(--px)); white-space: normal; color: #585858;
+  top: calc(1722.6 * var(--px)); width: calc(740 * var(--px)); white-space: normal; color: #fff;
   font: 400 calc(30 * var(--px)) / calc(34.83 * var(--px)) var(--fonte);
 }
-.prd-rodape b { font-weight: 600; color: #FC5000; }
+.prd-rodape b { font-weight: 600; }
 
 .prd-fixo { position: relative; display: inline-block; }
 .prd-fantasma { visibility: hidden; }
 .prd-fixo > span:last-child { position: absolute; left: 0; top: 0; }
 
 /* ---------- degraus ---------- */
-.prd-degraus { position: absolute; left: 0; right: 0; top: calc(377.11 * var(--px)); }
+.prd-degraus {
+  position: absolute; left: 0; right: 0; top: calc(377.11 * var(--px)); bottom: calc(-1 * var(--sobra-y));
+  display: flex; flex-direction: column;
+}
 .prd-degrau {
   position: relative; box-sizing: border-box;
   margin-left: calc(-1 * var(--sobra-x));
@@ -55,6 +58,9 @@
   /* quanto mais embaixo, mais anda no arraste */
   translate: calc(var(--arraste) * (.02 + var(--i) * .025) * 1080 * var(--px)) 0;
 }
+/* o último degrau desce até o fim da tela; a frase final fica sobre ele */
+.prd-degrau { flex: none; }
+.prd-degrau:last-child { flex: 1 0 auto; width: calc(1080 * var(--px) + 2 * var(--sobra-x)); }
 /* o fundo desce um pouco por baixo do degrau seguinte (que é mais largo): sem fresta entre eles */
 .prd-segue::after {
   content: ""; position: absolute; left: 0; right: 0; top: 100%; height: calc(6 * var(--px)); background: var(--cor);
@@ -103,7 +109,6 @@
   height: calc(var(--alt) * var(--px)); padding: calc((238 + var(--desce)) * var(--px)) 0 0 calc(107 * var(--px) + var(--sobra-x));
   border-top-right-radius: calc(148 * var(--px));
 }
-.prd-poucos .prd-degrau:last-child { width: calc(var(--larg) * var(--px) + 2 * var(--sobra-x)); }
 .prd-poucos .prd-degrau { --desce: 0; }
 .prd-poucos .prd-degrau:last-child { --desce: 17; }
 .s-produtos .prd-poucos .prd-num { left: calc(107 * var(--px) + var(--sobra-x)); top: calc((66 + var(--desce)) * var(--px)); font-weight: 500; }
@@ -116,10 +121,8 @@
    ===================================================================== */
 .prd-quatro .prd-titulo { top: calc(266.4 * var(--px)); }
 .prd-quatro .prd-sub { top: calc(330.4 * var(--px)); }
-.prd-quatro .prd-degraus { top: calc(468 * var(--px)); bottom: calc(-1 * var(--sobra-y)); display: flex; flex-direction: column; }
-.prd-quatro .prd-degrau { flex: none; min-height: calc(247.8 * var(--px)); }
-.prd-quatro .prd-degrau:last-child { flex: 1 0 auto; width: calc(var(--larg) * var(--px) + 2 * var(--sobra-x)); }
-.s-produtos .prd-quatro .prd-rodape, .prd-quatro .prd-rodape b { color: #fff; }
+.prd-quatro .prd-degraus { top: calc(468 * var(--px)); }
+.prd-quatro .prd-degrau { min-height: calc(247.8 * var(--px)); }
 
 /* =====================================================================
    Um produto só, com foto (print de 23/12, 1042 × 1858 → 1080 × 1920)

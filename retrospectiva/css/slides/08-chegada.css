@@ -56,6 +56,10 @@
   position: absolute; left: 0; right: 0; top: calc(620.43 * var(--px)); height: calc(905.17 * var(--px));
   display: flex; flex-direction: column; justify-content: center;
 }
+/* título e subtítulo acompanham a lista: subtítulo a 63,6 do topo da primeira linha */
+.chg-lista .chg-topo { position: relative; inset: auto; flex: none; height: 0; }
+.chg-lista .chg-titulo { top: calc(-167.56 * var(--px)); }
+.s-chegada .chg-lista .chg-sub { top: calc(-90.78 * var(--px)); }
 /* linha de 163: nome e número centralizados nos primeiros 162,86 (centro a 81,43);
    no arraste, cada linha anda um pouco mais que a de cima */
 .chg-linha {

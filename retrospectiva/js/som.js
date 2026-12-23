@@ -11,9 +11,9 @@
   var TRILHAS = {
     principal: "assets/som/principal.mp3",   // The Long Move — páginas 1 a 8
     revelacao: "assets/som/revelacao.mp3",   // Groove Magnet — páginas 9 a 12 (contêineres, tempos, personalidade, comparações)
-    fechamento: "assets/som/fechamento.mp3"  // Carried by Light — ranking, cartão-resumo e até o próximo ano
+    fechamento: "assets/som/fechamento.mp3"  // Carried by Light — cartão-resumo e até o próximo ano
   };
-  var MOMENTOS = { conteineres: "revelacao", tempos: "revelacao", personalidade: "revelacao", comparacoes: "revelacao", ranking: "fechamento", resumo: "fechamento", proximo: "fechamento" };
+  var MOMENTOS = { conteineres: "revelacao", tempos: "revelacao", personalidade: "revelacao", comparacoes: "revelacao", resumo: "fechamento", proximo: "fechamento" };
   var VOLUME = 0.6, ENTRADA = 7, TROCA = 1.4, GUARDA = "retro-som";
 
   var q = new URLSearchParams(location.search);

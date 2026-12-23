@@ -11,7 +11,6 @@ window.RETRO_PAGINAS = [
   { id: "conteineres", titulo: "Contêineres" },
   { id: "personalidade", titulo: "Personalidade" },
   { id: "comparacoes", titulo: "Comparações" },
-  { id: "ranking", titulo: "E tem mais" },
   { id: "resumo", titulo: "Cartão-resumo" },
   { id: "proximo", titulo: "Até o próximo ano" }
 ];
