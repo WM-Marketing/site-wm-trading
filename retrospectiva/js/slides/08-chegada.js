@@ -67,16 +67,20 @@
           '<p class="chg-sub" data-base="' + b2 + '"><span>' + F.esc(c.sub) + '</span></p>' +
         '</div>';
       }
+      /* rota, título e lista formam um bloco só: distância fixa entre eles, e o bloco inteiro
+         desce um pouco conforme sobra altura (metade do caminho até o centro da área livre) */
+      var fim = 620.43 + 163 * lista.length + (partes.length ? 90 : 0);
+      var desce = c.mapa ? 46 : Math.max(0, Math.round((951 - (205 + fim) / 2) / 2));
       return '' +
 '<div class="palco">' +
   '<div class="chg-fundo" aria-hidden="true"></div>' +
   MARCAS.map(marca).join("") +
   '<p class="so-leitor">' + F.esc(leitor) + '</p>' +
-  rotaHtml +
+  '<div class="chg-bloco" style="--desce:' + desce + '">' + rotaHtml + (c.mapa ? '</div>' : '') +
   (c.mapa ? topo(541, 603) + window.RETRO_MAPA.montar(c.mapa, F) :
   '<div class="chg-lista" aria-hidden="true" style="--n:' + lista.length + '">' + topo(-125.56, -63.58) + linhas +
     (partes.length ? '<div class="chg-rodape-caixa"><p class="chg-rodape" data-base="33.6">' + partes.join(" e ") + '</p></div>' : '') +
-  '</div>') +
+  '</div></div>') +
 '</div>';
     },
     entrar: function (el, d) {

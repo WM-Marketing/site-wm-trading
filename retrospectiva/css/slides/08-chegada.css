@@ -50,11 +50,12 @@
 .s-chegada .chg-sub > span { display: inline; }
 
 /* ---------- lista + rodapé em fluxo ----------
-   Com 5 locais ocupa 620,43 → 1525,6, exatamente como no print. Com menos
-   locais o bloco fica centralizado nesse espaço. */
+   Começa sempre em 620,43, logo abaixo da rota (sem vão no meio); quem usa a
+   altura que sobra é o bloco inteiro, que desce --desce. */
+.chg-bloco { position: absolute; left: 0; right: 0; top: calc(var(--desce) * var(--px)); height: 100%; }
 .chg-lista {
   position: absolute; left: 0; right: 0; top: calc(620.43 * var(--px)); height: calc(905.17 * var(--px));
-  display: flex; flex-direction: column; justify-content: center;
+  display: flex; flex-direction: column; justify-content: flex-start;
 }
 /* título e subtítulo acompanham a lista: subtítulo a 63,6 do topo da primeira linha */
 .chg-lista .chg-topo { position: relative; inset: auto; flex: none; height: 0; }
