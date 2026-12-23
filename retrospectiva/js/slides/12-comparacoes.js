@@ -1,7 +1,7 @@
 /* Página "comparacoes" · versão para vários clientes (22/12/2026) */
 (function () {
   var ICONES = {
-    aviao: {"x": 106.0, "w": 160.0, "h": 90.0, "dy": 0, "src": "assets/img/cmp-aviao.svg"},
+    aviao: {"x": 105.0, "w": 176.0, "h": 89.38, "dy": 0, "src": "assets/img/cmp-aviao.webp"},
     campo: {"x": 106.0, "w": 160.0, "h": 110.77, "dy": 0, "src": "assets/img/cmp-campo.svg"},
     carretel: {"x": 106.0, "w": 160.0, "h": 139.13, "dy": 0, "src": "assets/img/cmp-carretel.svg"},
     carro: {"x": 106.0, "w": 160.0, "h": 88.0, "dy": 0, "src": "assets/img/cmp-carro.svg"},
