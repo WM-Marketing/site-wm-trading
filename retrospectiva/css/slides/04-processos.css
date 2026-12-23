@@ -72,6 +72,11 @@
   font-size: calc(36.54 * var(--px)); letter-spacing: -.03em;
 }
 
+/* cartão do meio em destaque: "US$ 105 / mil por processo" ou "Mais de / 7 vezes / o mesmo período de 2025" */
+.pro-destaque .pro-num   { left: calc(56 * var(--px)); top: calc(94 * var(--px)); font-size: calc(128 * var(--px)); }
+.pro-destaque .pro-texto { left: calc(62.23 * var(--px)); top: calc(239.8 * var(--px)); }
+.pro-num-v { position: absolute; left: 0; top: 0; }
+
 /* =====================================================================
    Entrada (só quando a página está .ativo)
    ===================================================================== */
@@ -92,6 +97,8 @@
 .s-processos.ativo .pro-c2 .pro-rotulo span { animation-delay: .85s; }
 .s-processos.ativo .pro-c2 .pro-num > span  { animation-delay: .95s; }
 .s-processos.ativo .pro-unid { animation-delay: 1.25s; }
+.s-processos.ativo .pro-c3 .pro-unid { animation-delay: 1.6s; }
+.s-processos.ativo .pro-destaque .pro-texto span { animation-delay: 1.15s; }
 .s-processos.ativo .pro-c3 .pro-rotulo span { animation-delay: 1.2s; }
 .s-processos.ativo .pro-c3 .pro-num > span  { animation-delay: 1.3s; }
 .s-processos.ativo .pro-c3 .pro-texto span  { animation-delay: 1.5s; }
