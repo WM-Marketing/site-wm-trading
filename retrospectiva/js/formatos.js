@@ -25,6 +25,8 @@
       var txt = F.num(v, 1);
       return (moeda ? moeda + " " : "") + txt + (v < 2 ? " milhão" : " milhões");
     },
+    /* { pre, n, casas, suf } → "US$ 8,3 milhões" */
+    valor: function (o) { return (o.pre || "") + F.num(o.n, o.casas || 0) + (o.suf || ""); },
 
     /* "2026-01-01" → "1º de jan. de 2026" */
     dataCurta: function (iso) {

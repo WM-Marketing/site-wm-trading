@@ -129,3 +129,50 @@
 @keyframes per-estala { from { opacity: 0; scale: 0; } to { opacity: 1; scale: 1; } }
 /* a pulsação usa transform (soma com o scale da entrada) */
 @keyframes per-pulsa { 0%, 60%, 100% { transform: none; } 30% { transform: scale(1.18); } }
+
+/* =====================================================================
+   O Estrategista de Picos (print de 23/12, 1080 × 1920)
+   Título 436 · nome em duas linhas 556 / 672 · barras de 241, base 1383 · texto 1459 / 1508
+   ===================================================================== */
+.per-picos .per-topo { top: calc(402.4 * var(--px)); bottom: auto; }
+.s-personalidade .per-picos .per-nome { white-space: normal; line-height: calc(116 * var(--px)); }
+.per-picos .per-nome-par { margin-top: calc(29.6 * var(--px)); }
+.s-personalidade .per-picos .per-texto {
+  position: absolute; left: calc(-55.45 * var(--px)); top: calc(1025 * var(--px)); margin: 0; width: calc(790 * var(--px));
+  font: 600 calc(30 * var(--px)) / calc(49 * var(--px)) var(--fonte);
+}
+.per-picos .per-barra {
+  width: calc(241 * var(--px)); top: calc((1383 - var(--h)) * var(--px));
+  clip-path: inset(calc(-90 * var(--px)) 0 0 0);
+}
+.per-picos .per-barra i { border-radius: calc(34 * var(--px)) calc(34 * var(--px)) calc(34 * var(--px)) 0; }
+.per-picos .per-grafico > .per-pico-1 { --cor: #FC5000; }
+.per-picos .per-grafico > .per-pico-2 { --cor: #FF9233; }
+.per-picos .per-traco { stroke-linecap: round; }
+.per-alvo circle { fill: none; stroke: #fff; stroke-width: 5.8; }
+.per-alvo { transform-box: fill-box; transform-origin: 50% 50%; }
+.per-dardo path { fill: #fff; }
+.per-dardo .per-dardo-corte { fill: none; stroke: #FC5000; stroke-width: 4; }
+
+/* a linha chega ao pico, o alvo aparece e o dardo acerta */
+.s-personalidade.ativo .per-picos .per-texto { animation-delay: 1.4s; }
+.s-personalidade.ativo .per-alvo { animation: per-estala .5s cubic-bezier(.3, 1.6, .5, 1) 2.2s both, per-acerta .5s ease-out 2.98s; }
+.s-personalidade.ativo .per-dardo { animation: per-dardo .38s cubic-bezier(.5, 0, .9, .6) 2.62s both; }
+@keyframes per-dardo { from { opacity: 0; transform: translate(420px, 100px); } 15% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes per-acerta { 0%, 100% { transform: none; } 30% { transform: scale(1.22); } 65% { transform: scale(.94); } }
+
+/* =====================================================================
+   O Constante (print de 23/12, 956 × 1700 → 1080 × 1920)
+   4 barras de 190,5, base 1338,7, canto 34 · seta reta em 1143 · médias 1450 / 1499
+   ===================================================================== */
+.per-constante .per-barra {
+  width: calc(190.5 * var(--px)); top: calc((1338.7 - var(--h)) * var(--px));
+  clip-path: inset(calc(-90 * var(--px)) 0 0 0);
+}
+.per-constante .per-barra i { border-radius: calc(34 * var(--px)) calc(34 * var(--px)) calc(34 * var(--px)) 0; }
+.per-constante .per-grafico > .per-const-1 { --cor: #FC5000; }
+.per-constante .per-grafico > .per-const-2 { --cor: #FF9233; }
+.per-constante .per-grafico > .per-const-3 { --cor: #FF7C3F; }
+.per-constante .per-traco, .per-constante .per-seta { stroke-width: 12.5; stroke-linecap: round; }
+.per-constante .per-seta { transform-origin: 100% 50%; }
+.s-personalidade.ativo .per-constante .per-barra i { animation-delay: calc(.75s + var(--i) * .1s); }

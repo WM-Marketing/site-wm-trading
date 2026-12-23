@@ -18,7 +18,8 @@
       function liga() {
         if (pronto) return;
         pronto = true;
-        window.Retro.iniciar(dados, window.RETRO_PAGINAS);
+        var so = dados.paginas; // páginas deste cliente; sem a lista, mostra todas
+        window.Retro.iniciar(dados, window.RETRO_PAGINAS.filter(function (p) { return !so || so.indexOf(p.id) >= 0; }));
         resolve();
       }
       if (document.fonts && document.fonts.load) {

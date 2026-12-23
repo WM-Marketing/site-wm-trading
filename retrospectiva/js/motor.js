@@ -23,6 +23,7 @@
      Em ?estatico mostra o valor final direto. */
   Retro.contar = function (pagina, alvo, fim, casas, atraso, duracao) {
     var F = window.F;
+    if (!alvo) return; // página montada sem esse número
     cancelAnimationFrame(alvo._contagem);
     var semMovimento = document.getElementById("app").classList.contains("estatico");
     if (semMovimento) { alvo.textContent = F.num(fim, casas); return; }

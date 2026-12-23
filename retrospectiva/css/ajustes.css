@@ -1,0 +1,40 @@
+/* Ajustes para vários clientes: nome no lugar do logo, textos longos, páginas com menos dados. */
+.s-capa .capa-cliente {
+  position: absolute; left: calc(82 * var(--px)); top: calc(1300 * var(--px)); translate: 0 -100%;
+  width: calc(350 * var(--px)); white-space: normal; margin: 0; /* termina antes do "6" */
+  font: 600 calc(50 * var(--px)) / calc(54 * var(--px)) var(--fonte); color: #3B332F;
+}
+.s-capa .capa-cliente-longo { font-size: calc(38 * var(--px)); line-height: calc(44 * var(--px)); }
+.s-capa.ativo .capa-cliente { animation: capa-revela 1s var(--entra) 1s both; }
+.emb-intro.emb-intro-longo { font-size: calc(31 * var(--px)); }
+.emb-valor.emb-valor-longo { font-size: calc(116 * var(--px)); }
+.mes-zero .mes-barra { display: none; }
+.pro-so1 .pro-c1 { left: calc(62.4 * var(--px)); top: calc(640 * var(--px)); width: calc(956.6 * var(--px)); }
+.chg-rota { position: absolute; inset: 0; translate: calc(var(--arraste) * -.04 * 1080 * var(--px)) 0; }
+.chg-rota p { position: absolute; left: calc(107.2 * var(--px)); margin: 0; white-space: nowrap; }
+.chg-rota-rot { top: calc(207 * var(--px)); font: 400 calc(30 * var(--px)) / 1 var(--fonte); color: #3A3A3A; }
+.chg-rota-via { top: calc(264 * var(--px)); font: 600 calc(64 * var(--px)) / 1 var(--fonte); color: #FC5000; }
+.chg-rota-via.chg-rota-longa { font-size: calc(54 * var(--px)); }
+.chg-rota-via b { font-weight: 400; color: #3A3A3A; }
+.chg-rota-n { top: calc(347 * var(--px)); font: 400 calc(30 * var(--px)) / 1 var(--fonte); color: #5F5F5F; }
+.s-chegada.ativo .chg-rota-rot > span { animation: chg-sobe .8s var(--entra) .05s both; }
+.s-chegada.ativo .chg-rota-via > span { animation: chg-nome .9s var(--entra) .15s both; }
+.s-chegada.ativo .chg-rota-n > span { animation: chg-sobe .8s var(--entra) .3s both; }
+.cnt-cartoes.cnt-um { left: calc(350 * var(--px)); }
+.s-comparacoes .cmp-u { font-size: calc(54 * var(--px)); line-height: calc(62 * var(--px)); }
+.s-comparacoes.ativo .cmp-icone-carro img, .s-comparacoes.ativo .cmp-icone-aviao img { animation: cmp-flutua 4.2s ease-in-out 2.4s infinite both; }
+.s-comparacoes.ativo .cmp-icone-torre img, .s-comparacoes.ativo .cmp-icone-placa img, .s-comparacoes.ativo .cmp-icone-carretel img { animation: cmp-balanca 3.6s ease-in-out 2.6s infinite both; transform-origin: 50% 100%; }
+.s-comparacoes.ativo .cmp-icone-cubo img, .s-comparacoes.ativo .cmp-icone-estrada img, .s-comparacoes.ativo .cmp-icone-campo img { animation: cmp-flutua 4.6s ease-in-out 2.8s infinite both; }
+.rs-conceito { margin-top: calc(8 * var(--px)); width: calc(696.6 * var(--px)); white-space: normal !important;
+  font: 400 calc(28 * var(--px)) / calc(34 * var(--px)) var(--fonte); color: rgba(255, 255, 255, .82) !important; }
+.rs-conceito > span { display: inline !important; }
+.s-resumo.ativo .rs-conceito > span { animation: rs-sobe .8s var(--entra) .98s both; }
+.rs-denso .rs-wm { margin-top: calc(28 * var(--px)); font-size: calc(72 * var(--px)); line-height: calc(72 * var(--px)); }
+.rs-denso .rs-cliente { margin-top: calc(24 * var(--px)); font-size: calc(40 * var(--px)); line-height: calc(50 * var(--px)); }
+.rs-denso .rs-divisor { margin-top: calc(30 * var(--px)); }
+.rs-denso .rs-grade { row-gap: calc(22 * var(--px)); margin-top: calc(28 * var(--px)); }
+.rs-denso .rs-rot { font-size: calc(28 * var(--px)); line-height: calc(34 * var(--px)); }
+.rs-denso .rs-val { margin-top: calc(6 * var(--px)); font-size: calc(40 * var(--px)); line-height: calc(50 * var(--px)); }
+.rs-denso .rs-rodape { margin-top: calc(26 * var(--px)); }
+/* três cartões na página de contêineres */
+.cnt-cartoes.cnt-tres { left: calc(145 * var(--px)); width: calc(790 * var(--px)); flex-wrap: wrap; justify-content: center; row-gap: calc(27 * var(--px)); }

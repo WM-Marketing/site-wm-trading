@@ -160,3 +160,61 @@
   to   { opacity: 1; transform: none; }
 }
 @keyframes cnt-brilho { from { opacity: 0; } to { opacity: 1; } }
+
+/* =====================================================================
+   Carga a granel · navio visto de cima (conteineres.imagem = "navio")
+   Print em 1125 × 2000, convertido para 1080 × 1920 (× 0,96).
+   Sequência (s): mar e marcas 0 · navio entra por baixo .1 → 2.6 e fica
+   flutuando · textos da esquerda 1.1–1.35 · seta 1.9 · direita 2.2–2.6
+   ===================================================================== */
+.cnt-nv-mar, .cnt-nv-marcas {
+  position: absolute; inset: calc(-1 * var(--sobra-y)) calc(-1 * var(--sobra-x)); overflow: hidden; background: #1E1E1E;
+}
+.cnt-nv-marcas { background: none; }
+.cnt-nv-mar img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.cnt-nv-wm {
+  position: absolute; width: calc(1253.48 * var(--px)); height: calc(353.39 * var(--px)); fill: rgb(255 255 255 / .05); overflow: visible;
+  translate: calc(var(--arraste) * -.05 * 1080 * var(--px)) 0;
+}
+/* presos às bordas de cima e de baixo da tela */
+.cnt-nv-wm-alto { left: calc(155.9 * var(--px) + var(--sobra-x)); top: calc(-80.6 * var(--px)); }
+.cnt-nv-wm-baixo { left: calc(-321.6 * var(--px) + var(--sobra-x)); bottom: calc(-90.2 * var(--px)); }
+.cnt-nv-img { position: absolute; left: 0; top: 0; width: calc(1080.96 * var(--px)); height: calc(1920 * var(--px)); user-select: none; -webkit-user-drag: none; }
+.cnt-nv-par { translate: calc(var(--arraste) * .03 * 1080 * var(--px)) 0; }
+.cnt-nv-esq { translate: calc(var(--arraste) * .06 * 1080 * var(--px)) 0; }
+.s-conteineres .cnt-nv-sub1, .s-conteineres .cnt-nv-total { position: absolute; left: calc(104 * var(--px)); }
+.s-conteineres .cnt-nv-sub1 { top: calc(458 * var(--px)); font: 400 calc(60 * var(--px)) / calc(72.6 * var(--px)) var(--fonte); letter-spacing: -.012em; }
+.s-conteineres .cnt-nv-total { left: calc(100 * var(--px)); top: calc(650 * var(--px)); font: 400 calc(160 * var(--cabe) * var(--px)) / 1 var(--fonte); letter-spacing: -.037em; }
+.cnt-nv-total small { font-size: .5625em; margin-left: .06em; letter-spacing: 0; }
+.cnt-nv-seta path { stroke-width: 7.7; }
+/* coluna da direita em fluxo: frases maiores quebram e empurram o resto */
+.cnt-nv-dir {
+  position: absolute; left: calc(669 * var(--px)); top: calc(783 * var(--px)); width: calc(350 * var(--px));
+  translate: calc(var(--arraste) * .09 * 1080 * var(--px)) 0;
+}
+.s-conteineres .cnt-nv-dir p { position: relative; top: 0; white-space: normal; }
+.s-conteineres .cnt-nv-dir p > span { display: block; }
+.s-conteineres .cnt-nv-sub2 { font: 400 calc(47 * var(--px)) / calc(57.6 * var(--px)) var(--fonte); }
+.cnt-nv-risco { margin-top: calc(57 * var(--px)); width: calc(121 * var(--px)); height: calc(5 * var(--px)); background: #fff; transform-origin: 0 50%; }
+.s-conteineres .cnt-nv-extra { max-width: calc(300 * var(--px)); margin-top: calc(24 * var(--px)); font: 400 calc(34 * var(--px)) / calc(41.4 * var(--px)) var(--fonte); }
+.s-conteineres .cnt-nv-risco + .cnt-nv-extra { margin-top: calc(56.8 * var(--px)); }
+
+.s-conteineres.ativo .cnt-nv-mar img { animation: cnt-nv-mar 16s ease-in-out infinite alternate both; }
+.s-conteineres.ativo .cnt-nv-wm { animation: cnt-surge 1.4s ease-out .1s both; }
+.s-conteineres.ativo .cnt-nv-chega { animation: cnt-nv-chega 2.5s cubic-bezier(.16, .7, .2, 1) .1s both; }
+.s-conteineres.ativo .cnt-nv-img { animation: cnt-nv-flutua 7s ease-in-out 2.4s infinite both; transform-origin: 52% 52%; }
+.s-conteineres.ativo .cnt-nv-sub1 > span { animation: cnt-sobe .9s var(--entra) 1.1s both; }
+.s-conteineres.ativo .cnt-nv-total > span { animation: cnt-sobe .9s var(--entra) 1.25s both; }
+.s-conteineres.ativo .cnt-nv-seta .cnt-seta-diag { animation-delay: 1.9s; }
+.s-conteineres.ativo .cnt-nv-seta .cnt-seta-braco { animation-delay: 2.4s; }
+.s-conteineres.ativo .cnt-nv-sub2 > span { animation: cnt-sobe .9s var(--entra) 2.2s both; }
+.s-conteineres.ativo .cnt-nv-risco { animation: cnt-risca .8s var(--entra) 2.4s both; }
+.s-conteineres.ativo .cnt-nv-extra > span { animation: cnt-sobe .9s var(--entra) calc(2.55s + var(--i) * .12s) both; }
+/* o mar passa devagar para baixo, como se o navio avançasse */
+@keyframes cnt-nv-mar { from { transform: scale(1.07) translateY(-3%); } to { transform: scale(1.07) translateY(3%); } }
+@keyframes cnt-nv-chega { from { transform: translateY(calc(1660 * var(--px) + var(--sobra-y))); } to { transform: none; } }
+@keyframes cnt-nv-flutua {
+  0%, 100% { transform: none; }
+  30% { transform: translateY(calc(-7 * var(--px))) rotate(.22deg); }
+  70% { transform: translateY(calc(5 * var(--px))) rotate(-.22deg); }
+}

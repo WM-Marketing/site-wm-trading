@@ -1,18 +1,5 @@
-/* =====================================================================
-   Página 11 · Sua personalidade de importador
-   Fundo claro com três faixas laranja (no alto, embaixo à esquerda e embaixo
-   à direita), título, nome da personalidade, texto e um gráfico de duas
-   barras com a linha branca que sobe e termina numa seta.
-   O print veio em 1072 × 1906: quadro 1080 × 1920 em escala 0,9926, sem
-   corte. Medidas já convertidas.
-   Dados usados: personalidade (nome, texto, comparativo[0..1] com rótulo e
-   usdMiPorMes)
-   ===================================================================== */
+/* Página "personalidade" · versão para vários clientes (22/12/2026) */
 (function () {
-  /* Faixas: linha central encaixada no print (erro < 1 px), traço de 55.
-     Cada caminho começa e termina 1200 fora do quadro, em linha reta, para
-     continuar até a borda em telas mais largas que 9:16.
-     Cor: degradê linear medido ao longo da faixa (erro médio ~1 nível). */
   var EXT = 1200;
   var FITAS = [
     { cls: "topo", curva: 1639.0,
@@ -40,19 +27,8 @@
     return '<div class="per-fitas per-fitas-' + cls + '" aria-hidden="true"><svg viewBox="0 0 1080 1920">' +
       lista.map(fita).join("") + '</svg></div>';
   }
-
-  /* ---------- gráfico ----------
-     Barras de 388 com vão de 25,6, base a 1371, cantos de 80 (o de baixo, do
-     lado de onde a linha sai, é reto). A maior mede 466,5; a outra é
-     proporcional ao valor com um piso de 7,22% (no print, 4,4 × 7,2 dá
-     298,2 de altura, e não 285). */
   var BASE = 1371, ALT = 466.5, PISO = .0722;
   var X1 = 140.7, X2 = 554.3, LARG = 388;
-  /* Linha branca de 9 medida no print, presa às barras:
-     sai do canto de baixo da 1ª barra, sobe até 59,73% da altura dela,
-     segue reta e sobe de novo até 38,55 acima do canto de cima da 2ª,
-     onde a seta (dois braços de 61,6) fecha em ângulo reto.
-     Se o valor cair, o desenho todo é espelhado e a seta aponta para baixo. */
   function linha(h1, h2, cai) {
     var cx = (X1 + X2 + LARG) / 2;
     var baixa = cai ? h2 : h1, alta = cai ? h1 : h2;
@@ -73,16 +49,69 @@
       '<path class="per-seta" d="' + seta + '"/>' +
     '</svg>';
   }
-
+  /* "O Estrategista de Picos": os 3 maiores meses do ano em barras proporcionais, com o
+     maior no meio (print de 23/12). Vale para qualquer cliente com essa personalidade. */
+  var PICOS = { base: 1383, alt: 647, larg: 241, x: [139, 396, 654], raio: 34, min: 120 };
+  function picos(d) {
+    if (!/estrategista de picos/i.test((d.personalidade || {}).nome || "")) return null;
+    var m = ((d.meses || {}).serie || []).filter(function (v) { return v > 0; }).sort(function (a, b) { return b - a; });
+    return m.length < 3 ? null : [m[2], m[0], m[1]].map(function (v) { return Math.max(PICOS.min, PICOS.alt * v / m[0]); });
+  }
+  function graficoPicos(h) {
+    var topo = h.map(function (a) { return PICOS.base - a; });
+    var a = topo[0] + 72, b = topo[1] + 128, c = topo[2] + 92;
+    var pts = [[259, a], [398, a + (b - a) * .28], [508, b], [641, b + (c - b) * .742], [776, c]];
+    return '<div class="per-grafico" aria-hidden="true">' +
+      h.map(function (alt, i) {
+        return '<div class="per-barra per-pico-' + i + '" style="--i:' + i + ';--x:' + PICOS.x[i] + ';--h:' + alt.toFixed(2) + '"><i></i></div>';
+      }).join("") +
+      '<svg class="per-linha" viewBox="0 0 1080 1920">' +
+        '<path class="per-traco" pathLength="1" d="M' + pts.map(function (p) { return p[0] + " " + p[1].toFixed(1); }).join("L") + '"/>' +
+        '<g class="per-alvo"><circle cx="509.7" cy="810.4" r="21.4"/><circle cx="509.7" cy="810.4" r="8.6"/></g>' +
+        '<g class="per-dardo"><path class="per-dardo-corte" d="M512 810.9L535 816.4"/><path d="M534.1 814.2H551L550.4 819.6 547.8 822.8 534.1 817.8Z"/></g>' +
+      '</svg></div>';
+  }
+  /* "O Constante": média mensal de cada trimestre em 4 barras e a seta reta por cima; embaixo, a
+     média do 1º semestre e a do 2º (print de 23/12). As duas saem de meses.serie (US$ milhões). */
+  var CONST = { base: 1338.7, alt: 448.5, x: [139.7, 344.3, 549, 753.5], min: 270 };
+  var MES = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
+  function media(v) { return v.reduce(function (a, b) { return a + b; }, 0) / v.length; }
+  function constante(d) {
+    var s = ((d.meses || {}).serie || []).map(Number);
+    if (!/constante/i.test((d.personalidade || {}).nome || "") || s.length < 10) return null;
+    var t = [0, 3, 6, 9].map(function (i) { return media(s.slice(i, i + 3)); }), m = Math.max.apply(null, t);
+    return m > 0 ? {
+      h: t.map(function (v) { return Math.max(CONST.min, CONST.alt * v / m); }),
+      medias: [{ rotulo: "1º semestre", v: media(s.slice(0, 6)) }, { rotulo: "jul. a " + MES[s.length - 1], v: media(s.slice(6)) }]
+    } : null;
+  }
+  /* abaixo de 1 milhão, em mil */
+  function valorMes(v) {
+    var mil = Math.round(v * 1000) < 1000;
+    return { n: mil ? Math.round(v * 1000) : v, casas: mil ? 0 : 1, unid: mil ? "mil" : v < 2 ? "milhão" : "milhões" };
+  }
+  function graficoConstante(c, F) {
+    return '<div class="per-grafico" aria-hidden="true">' +
+      c.h.map(function (alt, i) {
+        return '<div class="per-barra per-const-' + i + '" style="--i:' + i + ';--x:' + CONST.x[i] + ';--h:' + alt.toFixed(2) + '"><i></i></div>';
+      }).join("") +
+      c.medias.map(function (m, i) {
+        var x = i ? 551.3 : CONST.x[0], v = valorMes(m.v);
+        return '<p class="per-rotulo" style="--i:' + i + ';--x:' + x + '" data-base="1450.4"><span>' + m.rotulo + '</span></p>' +
+          '<p class="per-valor" style="--i:' + i + ';--x:' + x + '" data-base="1499" data-fim="' + v.n + '" data-casas="' + v.casas + '"><span>US$ ' +
+            fixo(F.num(v.n, v.casas)) + ' ' + v.unid + '/mês</span></p>';
+      }).join("") +
+      '<svg class="per-linha" viewBox="0 0 1080 1920">' +
+        '<path class="per-traco" pathLength="1" d="M173 1143.2H903"/>' +
+        '<path class="per-seta" d="M873.5 1104.3L904 1143.2L873.5 1182.2"/>' +
+      '</svg></div>';
+  }
   function fixo(txt) {
     return '<span class="per-fixo"><span class="per-fantasma">' + txt + '</span><span class="per-n">' + txt + '</span></span>';
   }
-
   Retro.slide("personalidade", {
-    referencia: "_referencia/11-personalidade.png",
     tema: "claro",
-    barraContorno: true,  // a faixa de cima passa por baixo da barra de progresso
-
+    barraContorno: true,
     html: function (d, F) {
       var p = d.personalidade || {};
       var comp = (p.comparativo || []).filter(function (c) {
@@ -90,9 +119,14 @@
       }).slice(0, 2);
       var maior = comp.length === 2 ? Math.max(Number(comp[0].usdMiPorMes), Number(comp[1].usdMiPorMes)) : 0;
       var temGrafico = maior > 0;
-
+      var barras = picos(d), igual = barras ? null : constante(d);
       var leitor = ["Sua personalidade de importador: " + (p.nome || "") + ".", p.texto || ""];
-      var grafico = "";
+      var grafico = barras ? graficoPicos(barras) : igual ? graficoConstante(igual, F) : "";
+      if (barras || igual) temGrafico = false;
+      if (igual) igual.medias.forEach(function (m) {
+        var v = valorMes(m.v);
+        leitor.push(m.rotulo + ": US$ " + F.num(v.n, v.casas) + " " + v.unid + " por mês.");
+      });
       if (temGrafico) {
         var v = comp.map(function (c) { return Number(c.usdMiPorMes); });
         var h = v.map(function (x) { return ALT * (PISO + (1 - PISO) * x / maior); });
@@ -109,24 +143,21 @@
           linha(h[0], h[1], cai) +
         '</div>';
       }
-
       return '' +
-'<div class="palco' + (temGrafico ? "" : " per-sem-grafico") + '">' +
+'<div class="palco' + (barras ? " per-picos" : igual ? " per-constante" : temGrafico ? "" : " per-sem-grafico") + '">' +
   '<div class="per-fundo" aria-hidden="true"></div>' +
   fitas("topo", [FITAS[0]]) +
   fitas("base", [FITAS[1], FITAS[2]]) +
   '<p class="so-leitor">' + F.esc(leitor.join(" ")) + '</p>' +
   '<div class="per-topo" aria-hidden="true">' +
-    '<p class="per-titulo" data-base="33.6"><span>Sua personalidade de importador</span></p>' +
+    '<p class="per-titulo" data-base="33.6"><span>' + F.esc(p.titulo || "Sua personalidade de importador") + '</span></p>' +
     '<div class="per-nome-par"><p class="per-nome" data-base="84"><span>' + F.esc(p.nome || "") + '</span></p></div>' +
-    '<p class="per-texto" data-base="32.7"><span>' + F.esc(p.texto || "") + '</span></p>' +
+    '<p class="per-texto" data-base="' + (barras ? 1056.6 : 32.7) + '"><span>' + F.esc(p.texto || "") + '</span></p>' +
   '</div>' +
   grafico +
 '</div>';
     },
-
     entrar: function (el) {
-      /* nome comprido: diminui (sem mudar a linha de base) até caber na largura do texto */
       var par = el.querySelector(".per-nome-par"), nome = el.querySelector(".per-nome > span");
       function ajustar() {
         var w = nome.offsetWidth, max = par.clientWidth;
@@ -134,11 +165,9 @@
       }
       ajustar();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
-
-      /* valores contam junto com a subida de cada barra (ver a sequência no CSS) */
       var valores = el.querySelectorAll(".per-valor");
       for (var i = 0; i < valores.length; i++) {
-        Retro.contar(el, valores[i].querySelector(".per-n"), Number(valores[i].getAttribute("data-fim")), 1, 1000 + i * 150, 1300);
+        Retro.contar(el, valores[i].querySelector(".per-n"), Number(valores[i].getAttribute("data-fim")), Number(valores[i].getAttribute("data-casas") || 1), 1000 + i * 150, 1300);
       }
     }
   });
