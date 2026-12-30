@@ -9,6 +9,7 @@ destino=main; [ -n "${SIMULAR:-}" ] && destino=teste/agendamento
 git config user.name "WM-Marketing"
 git config user.email "marketing@wmtrading.com.br"
 echo "Data: $hoje | destino: $destino"
+erros() { python3 scripts/verificar.py 2>/dev/null > /tmp/verificar.log || true; grep -i "\[erro\]" /tmp/verificar.log | sort || true; }
 slugs=""
 for b in $(git for-each-ref --format='%(refname:lstrip=3)' 'refs/remotes/origin/blog/2*' | sort); do
   data=$(grep -oE '^blog/[0-9]{4}-[0-9]{2}-[0-9]{2}' <<<"$b" | cut -c6-) || continue
@@ -41,8 +42,17 @@ for b in $(git for-each-ref --format='%(refname:lstrip=3)' 'refs/remotes/origin/
   done
 done
 [ -z "$slugs" ] && { echo "Nada a publicar."; exit 0; }
-python3 scripts/verificar.py | tee /tmp/verificar.log | tail -4
-grep -q '^APROVADO' /tmp/verificar.log || { grep -i erro /tmp/verificar.log; exit 1; }
+# So trava por erro NOVO: um problema que ja estava no site nao segura o post.
+erros > /tmp/depois.txt
+if ! grep -q '^APROVADO' /tmp/verificar.log; then
+  grep -vi '\[ok\]' /tmp/verificar.log
+  git worktree add -q --detach /tmp/antes origin/main
+  (cd /tmp/antes && erros) > /tmp/antes.txt
+  if [ ! -s /tmp/depois.txt ] || [ -n "$(comm -13 /tmp/antes.txt /tmp/depois.txt)" ]; then
+    echo "Verificacao reprovou por causa desta publicacao; nada foi ao ar."; exit 1
+  fi
+  echo "Aviso: os erros acima ja existiam no site; publicando mesmo assim."
+fi
 if [ -n "${SIMULAR:-}" ]; then
   [ -n "${SEM_PUSH:-}" ] || git push -f origin "HEAD:refs/heads/$destino"
   echo "SIMULACAO OK:$slugs"; exit 0
