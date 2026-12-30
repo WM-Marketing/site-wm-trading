@@ -1,0 +1,30 @@
+# Publica os posts do blog deixados prontos em branches blog/AAAA-MM-DD-nome.
+# Na data (horario de Brasilia), junta a branch na main; a Vercel poe no ar.
+# Nunca publica antes da data. Varias tentativas no dia: se ja publicou, nao faz nada.
+name: Publicar posts agendados
+on:
+  schedule: # horario UTC (Brasilia + 3h)
+    - cron: "13,43 11-13 7,12,14,19,21 1 *" # 8h13 a 10h43 de Brasilia
+    - cron: "13,43 7-9 28 1 *" # 4h13 a 6h43 de Brasilia (combustiveis, ate 7h)
+  workflow_dispatch:
+    inputs:
+      simular_data:
+        description: "Simulacao: finge ser esta data (AAAA-MM-DD) e grava so em teste/agendamento. Vazio = publica o que ja venceu."
+        required: false
+permissions:
+  contents: write
+concurrency: publicar-blog
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: America/Sao_Paulo
+      PYTHONUTF8: "1"
+      SIMULAR: ${{ inputs.simular_data }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: bash .github/publicar-blog.sh

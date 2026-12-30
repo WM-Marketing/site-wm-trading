@@ -37,3 +37,6 @@ docs/
 # Componentes HTML dos posts (15/12/2026): o gerador cola o conteudo no post;
 # o arquivo solto nao e pagina e nao deve responder no site.
 content/componentes/
+
+# Rotina de publicacao agendada do blog (30/12/2026): nao e pagina.
+.github/
