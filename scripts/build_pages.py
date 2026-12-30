@@ -1801,7 +1801,7 @@ def faq_jsonld_from_markdown(body):
     verificavel para o leitor na propria pagina.
     """
     section = re.search(
-        r'^##\s+(?:Perguntas frequentes|Frequently asked questions).*?\n(.*?)(?=^##\s+|\Z)',
+        r'^##\s+(?:Perguntas frequentes|Frequently asked questions).*?\n(.*?)(?=^##\s+|^\*\*Fonte:|\Z)',
         body, flags=re.I | re.M | re.S,
     )
     if not section:
